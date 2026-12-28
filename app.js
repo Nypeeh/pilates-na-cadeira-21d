@@ -1,7 +1,7 @@
 /**
  * Motor completo das 39 telas — Pilates na Cadeira 21D · Protocolo Fibras Profundas
  * Copy oficial acoplada a vsl-e-fechamento-pilates-na-cadeira.md
- * Delay 309s (05:09) · Back-redirect (/presente) armado APENAS após liberação da oferta
+ * Delay 327s (05:27) · Back-redirect (/presente) armado APENAS após liberação da oferta
  */
 (function () {
   var CFG = window.PNC_CONFIG || {};
@@ -15,7 +15,8 @@
 
   var STATE_KEY = "pnc_quiz_state_v3";
   var STEP_KEY = "pnc_quiz_step_v3";
-  var OFFER_KEY = "pnc_oferta_liberada_v2";
+  var OFFER_KEY = "pnc_oferta_liberada_v3";
+  var LEGACY_OFFER_KEY = "pnc_oferta_liberada_v2";
 
   var appEl = document.getElementById("pnc-app");
   var backBtn = document.getElementById("pnc-back-btn");
@@ -1969,17 +1970,35 @@
     var durSec = Number(vslCfg.durationSeconds) || 490;
     var alpha = Number(vslCfg.fakeBarAlpha) || 2.0;
 
+    // Limpa chave antiga persistida em localStorage para destravar navegadores de preview
+    try {
+      localStorage.removeItem(LEGACY_OFFER_KEY);
+    } catch (_) {}
+
     var qs = new URLSearchParams(window.location.search);
     var revelarParam = qs.get("revelar");
-    var alreadyUnlocked = false;
+    var isPreviewReveal = revelarParam === "1";
+    var unlockedInTabSession = false;
     try {
-      alreadyUnlocked = revelarParam === "1" || localStorage.getItem(OFFER_KEY) === "1";
+      unlockedInTabSession = sessionStorage.getItem(OFFER_KEY) === "1";
     } catch (_) {
-      alreadyUnlocked = revelarParam === "1";
+      unlockedInTabSession = false;
     }
+    var alreadyUnlocked = isPreviewReveal || unlockedInTabSession;
     if (revelarParam === "festa") {
       alreadyUnlocked = false;
     }
+
+    var speakerSvg =
+      '<svg class="pnc-vsl-svg-sound" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>' +
+      '<path class="pnc-wave pnc-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+      '<path class="pnc-wave pnc-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+      "</svg>";
+    var playSvg =
+      '<svg class="pnc-vsl-svg-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<polygon points="6 4 20 12 6 20 6 4"></polygon>' +
+      "</svg>";
 
     var playerInnerHtml = "";
     if (vslCfg.embedUrl) {
@@ -1987,29 +2006,29 @@
         '<iframe class="pnc-vsl-iframe" id="pnc-vsl-iframe" src="' + esc(vslCfg.embedUrl) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     } else if (vslCfg.videoUrl) {
       playerInnerHtml =
-        '<video class="pnc-vsl-video" id="pnc-vsl-video" playsinline webkit-playsinline preload="metadata" poster="' + esc(vslCfg.posterUrl || "") + '">' +
+        '<video class="pnc-vsl-video" id="pnc-vsl-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="' + esc(vslCfg.posterUrl || "") + '">' +
         '<source src="' + esc(vslCfg.videoUrl) + '" type="video/mp4" />' +
         "</video>" +
         (vslCfg.posterUrl
           ? '<img class="pnc-vsl-poster" id="pnc-vsl-poster" src="' + esc(vslCfg.posterUrl) + '" alt="Cláudia Martins apresentando o Pilates na Cadeira 21D" width="540" height="960" decoding="async" fetchpriority="high" />'
           : "") +
-        '<div class="pnc-vsl-sound-pill" id="pnc-vsl-sound">🔊 Ligue o som para ouvir seu resultado</div>' +
-        '<div class="pnc-vsl-overlay" id="pnc-vsl-overlay">' +
-        '<button type="button" class="pnc-vsl-play-btn" id="pnc-vsl-play-btn">' +
-        '<span class="pnc-vsl-play-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>' +
-        '<span class="pnc-vsl-play-label" id="pnc-vsl-play-label">Toque para assistir com som</span>' +
-        '<span class="pnc-vsl-play-sub">Protocolo Fibras Profundas · 7 min/dia</span>' +
+        '<div class="pnc-vsl-overlay is-unmute-mode" id="pnc-vsl-overlay">' +
+        '<button type="button" class="pnc-vsl-play-btn" id="pnc-vsl-play-btn" aria-label="Toque para ativar o som e recomeçar do início">' +
+        '<span class="pnc-vsl-play-kicker" id="pnc-vsl-play-kicker"><span class="pnc-vsl-live-dot"></span>Seu vídeo já começou</span>' +
+        '<span class="pnc-vsl-play-circle">' + speakerSvg + playSvg + "</span>" +
+        '<span class="pnc-vsl-play-label" id="pnc-vsl-play-label">🔊 TOQUE PARA ATIVAR O SOM</span>' +
+        '<span class="pnc-vsl-play-sub" id="pnc-vsl-play-sub">Recomeça do início com áudio</span>' +
         "</button></div>" +
         '<div class="pnc-vsl-fakebar"><div class="pnc-vsl-fakebar-fill" id="pnc-vsl-fakefill"></div></div>';
     } else {
       playerInnerHtml =
         '<img class="pnc-vsl-poster" src="' + esc(vslCfg.posterUrl || "./assets/illustrations/vsl-poster.svg") + '" alt="Apresentação do Pilates na Cadeira 21D" />' +
-        '<div class="pnc-vsl-sound-pill" id="pnc-vsl-sound">🔊 Apresentação personalizada · 8 min</div>' +
-        '<div class="pnc-vsl-overlay" id="pnc-vsl-overlay">' +
+        '<div class="pnc-vsl-overlay is-unmute-mode" id="pnc-vsl-overlay">' +
         '<button type="button" class="pnc-vsl-play-btn" id="pnc-vsl-play-btn">' +
-        '<span class="pnc-vsl-play-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>' +
-        '<span style="font-size:14px;font-weight:800;">Assistir Explicação do Protocolo</span>' +
-        '<span style="font-size:11px;opacity:0.9;">Fibras Profundas · 7 min/dia na cadeira</span>' +
+        '<span class="pnc-vsl-play-kicker"><span class="pnc-vsl-live-dot"></span>Seu vídeo já começou</span>' +
+        '<span class="pnc-vsl-play-circle">' + speakerSvg + playSvg + "</span>" +
+        '<span class="pnc-vsl-play-label">🔊 TOQUE PARA ATIVAR O SOM</span>' +
+        '<span class="pnc-vsl-play-sub">Recomeça do início com áudio</span>' +
         "</button></div>" +
         '<div class="pnc-vsl-fakebar"><div class="pnc-vsl-fakebar-fill" id="pnc-vsl-fakefill"></div></div>';
     }
@@ -2052,13 +2071,15 @@
       });
     }
 
-    function revealOffer(withCelebration) {
+    function revealOffer(withCelebration, persistUnlock) {
       if (isRevealed) return;
       isRevealed = true;
       offerUnlockedInSession = true;
-      try {
-        localStorage.setItem(OFFER_KEY, "1");
-      } catch (_) {}
+      if (persistUnlock) {
+        try {
+          sessionStorage.setItem(OFFER_KEY, "1");
+        } catch (_) {}
+      }
 
       // SÓ arma o back-redirect automático (/presente) DEPOIS que a oferta abriu!
       armBackRedirectAfterOffer();
@@ -2105,45 +2126,143 @@
     var soundPill = document.getElementById("pnc-vsl-sound");
     var playerReportedTime = false;
     var vslPlayTracked = false;
+    var soundActivated = false;
 
     if (videoEl) {
-      function startVslPlayback() {
+      videoEl.defaultMuted = true;
+      videoEl.muted = true;
+      videoEl.loop = true;
+      videoEl.playsInline = true;
+
+      function hidePosterWhenReady() {
+        if (posterEl && !videoEl.paused && videoEl.readyState >= 2) {
+          posterEl.classList.add("is-hidden");
+        }
+      }
+
+      function tryMutedAutoplay() {
+        if (soundActivated) return;
+        videoEl.muted = true;
+        videoEl.loop = true;
+        try {
+          var ap = videoEl.play();
+          if (ap && typeof ap.then === "function") {
+            ap.then(function () {
+              hidePosterWhenReady();
+            }).catch(function () {
+              // Autoplay bloqueado pelo navegador: mantém o pôster visível e botão pronto para clique
+            });
+          }
+        } catch (_) {}
+      }
+
+      function activateSoundFromStart() {
+        soundActivated = true;
+        videoEl.loop = false;
+        videoEl.muted = false;
+        videoEl.volume = 1;
+        try {
+          videoEl.currentTime = 0;
+        } catch (_) {}
+
+        if (fakeFill) {
+          fakeFill.style.transition = "none";
+          fakeFill.style.width = "0%";
+          void fakeFill.offsetWidth;
+          fakeFill.style.transition = "";
+        }
+
+        if (posterEl) posterEl.classList.add("is-hidden");
+        if (overlayEl) {
+          overlayEl.classList.remove("is-unmute-mode");
+          overlayEl.classList.add("is-resume-mode");
+          overlayEl.classList.add("is-hidden");
+        }
+        if (soundPill) soundPill.classList.add("is-hidden");
+        if (playLabel) playLabel.textContent = "Continuar assistindo (com som)";
+        if (playBtn) playBtn.setAttribute("aria-label", "Continuar assistindo com som");
+
+        var p = videoEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            if (overlayEl) overlayEl.classList.remove("is-hidden");
+          });
+        }
+
+        if (!vslPlayTracked) {
+          vslPlayTracked = true;
+          TRACK.track("VSLPlay", { mode: "html5_smart_autoplay" });
+        }
+      }
+
+      function resumeWithSound() {
+        videoEl.loop = false;
         videoEl.muted = false;
         var p = videoEl.play();
         if (p && typeof p.catch === "function") {
           p.catch(function () {
-            overlayEl.classList.remove("is-hidden");
+            if (overlayEl) overlayEl.classList.remove("is-hidden");
           });
         }
-        overlayEl.classList.add("is-hidden");
+        if (posterEl) posterEl.classList.add("is-hidden");
+        if (overlayEl) overlayEl.classList.add("is-hidden");
         if (soundPill) soundPill.classList.add("is-hidden");
-        if (!vslPlayTracked) {
-          vslPlayTracked = true;
-          TRACK.track("VSLPlay", { mode: "html5" });
-        }
       }
 
-      playBtn.addEventListener("click", startVslPlayback);
+      if (overlayEl) {
+        overlayEl.addEventListener("click", function () {
+          if (!soundActivated) {
+            activateSoundFromStart();
+          } else {
+            resumeWithSound();
+          }
+        });
+      }
+
       videoEl.addEventListener("playing", function () {
         if (posterEl) posterEl.classList.add("is-hidden");
-        overlayEl.classList.add("is-hidden");
-        if (soundPill) soundPill.classList.add("is-hidden");
+        if (soundActivated && overlayEl) {
+          overlayEl.classList.add("is-hidden");
+        }
       });
+
+      videoEl.addEventListener("loadeddata", function () {
+        hidePosterWhenReady();
+        if (!soundActivated && videoEl.paused) {
+          tryMutedAutoplay();
+        }
+      });
+
       videoEl.addEventListener("click", function () {
+        if (!soundActivated) {
+          activateSoundFromStart();
+          return;
+        }
         if (videoEl.paused) {
-          startVslPlayback();
+          resumeWithSound();
         } else {
           videoEl.pause();
           if (playLabel) playLabel.textContent = "Continuar assistindo (com som)";
-          overlayEl.classList.remove("is-hidden");
+          if (overlayEl) {
+            overlayEl.classList.remove("is-unmute-mode");
+            overlayEl.classList.add("is-resume-mode");
+            overlayEl.classList.remove("is-hidden");
+          }
         }
       });
+
       videoEl.addEventListener("timeupdate", function () {
+        if (posterEl && !videoEl.paused && videoEl.currentTime > 0) {
+          posterEl.classList.add("is-hidden");
+        }
+        if (!soundActivated || videoEl.muted) return;
         playerReportedTime = true;
         var t = videoEl.currentTime || 0;
         if (fakeFill) fakeFill.style.width = computeFakeBarPct(t) + "%";
-        if (t >= delaySec) revealOffer(true);
+        if (t >= delaySec) revealOffer(true, true);
       });
+
+      tryMutedAutoplay();
     } else if (vslCfg.embedUrl) {
       addListener(window, "message", function (ev) {
         var d = ev.data;
@@ -2151,7 +2270,7 @@
         if (d.type === "videoPlay") TRACK.track("VSLPlay", { mode: "embed" });
         if (d.type === "videoTimeUpdate" && d.payload && Number(d.payload.time) >= delaySec) {
           playerReportedTime = true;
-          revealOffer(true);
+          revealOffer(true, true);
         }
       });
     } else if (playBtn) {
@@ -2161,23 +2280,22 @@
         if (simRunning) return;
         simRunning = true;
         overlayEl.classList.add("is-hidden");
-        if (soundPill) soundPill.textContent = "▶ Reproduzindo · Aguardando URL final da VSL";
         TRACK.track("VSLPlay", { mode: "placeholder" });
         addInterval(function () {
           simSec += 1;
           if (fakeFill) fakeFill.style.width = computeFakeBarPct(simSec) + "%";
-          if (simSec >= delaySec) revealOffer(true);
+          if (simSec >= delaySec) revealOffer(true, true);
         }, 1000);
       });
     }
 
     if (alreadyUnlocked) {
-      revealOffer(false);
+      revealOffer(false, false);
     } else if (revelarParam === "festa") {
-      addTimeout(function () { revealOffer(true); }, 1200);
+      addTimeout(function () { revealOffer(true, false); }, 1200);
     } else if (vslCfg.embedUrl) {
       addTimeout(function () {
-        if (!playerReportedTime) revealOffer(true);
+        if (!playerReportedTime) revealOffer(true, true);
       }, delaySec * 1000);
     }
   }

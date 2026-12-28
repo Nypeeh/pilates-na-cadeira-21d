@@ -1307,56 +1307,157 @@ a {
 .pnc-vsl-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 34, 30, 0.22) 0%, rgba(20, 34, 30, 0.14) 48%, rgba(20, 34, 30, 0.72) 100%);
+  background: radial-gradient(circle at center, rgba(16, 30, 26, 0.34) 0%, rgba(16, 30, 26, 0.22) 55%, rgba(16, 30, 26, 0.44) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  padding: 20px 18px 34px;
+  justify-content: center;
+  padding: 20px 16px;
   text-align: center;
   color: #FAF7F4;
   z-index: 3;
+  cursor: pointer;
   transition: opacity 0.25s ease;
 }
 .pnc-vsl-overlay.is-hidden {
   opacity: 0;
   pointer-events: none;
 }
+@keyframes pncSoundCardPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 0 0 rgba(255, 255, 255, 0.62);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50), 0 0 0 11px rgba(255, 255, 255, 0);
+  }
+}
+@keyframes pncSoundWavePulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes pncLiveBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
 .pnc-vsl-play-btn {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 16px 22px;
-  border-radius: 20px;
-  background: rgba(217, 107, 82, 0.95);
-  border: 2px solid rgba(250, 247, 244, 0.82);
+  width: min(88%, 268px);
+  padding: 16px 18px 17px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #E2745A 0%, #C8543B 100%);
+  border: 2.5px solid rgba(255, 255, 255, 0.96);
   color: #FFFFFF;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
-  transition: transform 0.18s ease;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.pnc-vsl-overlay.is-unmute-mode .pnc-vsl-play-btn {
+  animation: pncSoundCardPulse 1.95s ease-in-out infinite;
 }
 .pnc-vsl-play-btn:hover {
   transform: scale(1.04);
 }
-.pnc-vsl-play-label {
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-.pnc-vsl-play-sub {
+.pnc-vsl-play-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 34, 30, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   font-size: 11px;
-  font-weight: 600;
-  opacity: 0.92;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+}
+.pnc-vsl-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5AF09A;
+  box-shadow: 0 0 8px rgba(90, 240, 154, 0.85);
+  animation: pncLiveBlink 1.3s ease-in-out infinite;
 }
 .pnc-vsl-play-circle {
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: #FAF7F4;
-  color: var(--coral-dark);
+  background: #FFFFFF;
+  color: #C8543B;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+}
+.pnc-vsl-svg-play {
+  display: none;
+}
+.pnc-vsl-svg-sound .pnc-wave-1 {
+  animation: pncSoundWavePulse 1.2s ease-in-out infinite;
+}
+.pnc-vsl-svg-sound .pnc-wave-2 {
+  animation: pncSoundWavePulse 1.2s ease-in-out 0.25s infinite;
+}
+.pnc-vsl-play-label {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+.pnc-vsl-play-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.96);
+}
+.pnc-vsl-overlay.is-resume-mode {
+  background: rgba(20, 34, 30, 0.36);
+}
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-play-btn {
+  width: auto;
+  max-width: 86%;
+  flex-direction: row;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: rgba(20, 34, 30, 0.86);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  animation: none;
+  backdrop-filter: blur(6px);
+}
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-play-kicker,
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-play-sub,
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-svg-sound {
+  display: none;
+}
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-svg-play {
+  display: block;
+}
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-play-circle {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--coral);
+  color: #FFFFFF;
+}
+.pnc-vsl-overlay.is-resume-mode .pnc-vsl-play-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pnc-vsl-overlay.is-unmute-mode .pnc-vsl-play-btn,
+  .pnc-vsl-live-dot,
+  .pnc-vsl-svg-sound .pnc-wave-1,
+  .pnc-vsl-svg-sound .pnc-wave-2 {
+    animation: none;
+  }
 }
 .pnc-vsl-fakebar {
   position: absolute;
