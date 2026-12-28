@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="none">
+  <defs>
+    <linearGradient id="bg30" x1="0" y1="0" x2="240" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EFE7"/>
+      <stop offset="100%" stop-color="#EADFD2"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="280" rx="16" fill="url(#bg30)"/>
+  <circle cx="176" cy="70" r="62" fill="#D96B52" opacity="0.12"/>
+  <circle cx="58" cy="218" r="54" fill="#2F5D50" opacity="0.1"/>
+  <!-- Chair backrest hint -->
+  <rect x="44" y="168" width="152" height="112" rx="20" fill="#DFCEBC" opacity="0.55"/>
+  <!-- Shoulders & sage wrap top -->
+  <path d="M44 280 C48 214 78 190 120 190 C162 190 192 214 196 280 Z" fill="#2F5D50"/>
+  <path d="M92 192 L120 226 L148 192" stroke="#FAF7F4" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <!-- Ponytail -->
+  <path d="M152 84 C178 88 188 122 178 164 C166 154 156 130 148 106 Z" fill="#3B261F"/>
+  <!-- Neck -->
+  <rect x="108" y="156" width="24" height="38" rx="12" fill="#E3B192"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="122" rx="40" ry="46" fill="#E6B698"/>
+  <!-- Hair -->
+  <path d="M78 118 C78 78 108 66 136 74 C156 80 164 100 162 122 C152 104 132 96 112 100 C94 104 86 116 82 132 Z" fill="#3B261F"/>
+  <!-- Eyes & warm smile -->
+  <path d="M101 118 Q106 113 111 118" stroke="#2D1E1A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M129 118 Q134 113 139 118" stroke="#2D1E1A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M107 138 Q120 150 133 138" stroke="#8C4B3B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <circle cx="96" cy="130" r="6" fill="#D96B52" opacity="0.25"/>
+  <circle cx="144" cy="130" r="6" fill="#D96B52" opacity="0.25"/>
+  <!-- Sparkle -->
+  <path d="M192 48 L195 55 L202 58 L195 61 L192 68 L189 61 L182 58 L189 55 Z" fill="#D96B52" opacity="0.75"/>
+</svg>

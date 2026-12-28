@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none">
+  <defs>
+    <linearGradient id="vslBg" x1="0" y1="0" x2="360" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3F36"/>
+      <stop offset="55%" stop-color="#2F5D50"/>
+      <stop offset="100%" stop-color="#192A27"/>
+    </linearGradient>
+    <radialGradient id="vslGlow" cx="0.5" cy="0.38" r="0.55">
+      <stop offset="0%" stop-color="#D96B52" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1E3F36" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#vslBg)"/>
+  <rect width="360" height="640" fill="url(#vslGlow)"/>
+  <!-- Soft studio window & organic curves -->
+  <circle cx="180" cy="240" r="142" stroke="#FAF7F4" stroke-opacity="0.1" stroke-width="1.5"/>
+  <circle cx="180" cy="240" r="108" stroke="#D96B52" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <!-- Chair silhouette & presenter figure in calm editorial portrait -->
+  <ellipse cx="180" cy="526" rx="116" ry="18" fill="#11221E" opacity="0.55"/>
+  <rect x="96" y="346" width="14" height="172" rx="7" fill="#C99B72" opacity="0.85"/>
+  <rect x="102" y="424" width="152" height="16" rx="8" fill="#D5AB84" opacity="0.9"/>
+  <rect x="236" y="434" width="14" height="86" rx="7" fill="#C99B72" opacity="0.85"/>
+  <!-- Presenter seated gracefully -->
+  <path d="M180 426 C214 426 244 438 242 508 L218 508 L216 454 C210 444 196 440 168 440 Z" fill="#EFE7DE" opacity="0.22"/>
+  <path d="M138 292 C154 276 198 276 212 294 L220 420 C220 432 204 438 180 438 C154 438 134 428 134 412 Z" fill="#FAF7F4" opacity="0.95"/>
+  <!-- Core activation glow rings on torso -->
+  <ellipse cx="178" cy="378" rx="34" ry="18" fill="#D96B52" opacity="0.28"/>
+  <path d="M150 374 Q178 386 206 374" stroke="#D96B52" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Neck & head -->
+  <rect x="166" y="254" width="22" height="32" rx="11" fill="#E3B193"/>
+  <circle cx="178" cy="224" r="38" fill="#E8BA9E"/>
+  <path d="M138 220 C140 184 176 172 206 188 C218 196 220 216 216 232 C204 206 182 196 158 206 C146 212 142 222 140 236 Z" fill="#3B2922"/>
+  <path d="M164 236 Q178 247 192 236" stroke="#8C4B3B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <circle cx="164" cy="218" r="3" fill="#2A1D18"/>
+  <circle cx="192" cy="218" r="3" fill="#2A1D18"/>
+</svg>

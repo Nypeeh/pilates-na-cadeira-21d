@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <rect width="360" height="220" rx="20" fill="#F5EDE4"/>
+  <circle cx="104" cy="70" r="60" fill="#2F5D50" opacity="0.09"/>
+  <ellipse cx="180" cy="198" rx="124" ry="12" fill="#E1D5C6"/>
+  <!-- Chair behind -->
+  <rect x="108" y="96" width="12" height="98" rx="6" fill="#B5845C"/>
+  <rect x="112" y="142" width="90" height="14" rx="7" fill="#C4956E"/>
+  <rect x="188" y="150" width="12" height="44" rx="6" fill="#B5845C"/>
+  <!-- Woman rising from chair with arms crossed (sit-to-stand balance test) -->
+  <!-- Legs lifting -->
+  <path d="M178 130 C206 132 222 148 220 192 L202 192 L202 154 C198 146 188 144 172 144 Z" fill="#1F4238"/>
+  <path d="M168 126 C198 128 210 148 206 194 L188 194 L190 154 C186 146 176 144 162 144 Z" fill="#2F5D50"/>
+  <!-- Torso leaning slightly forward as she rises -->
+  <path d="M158 64 C168 56 188 58 196 70 L190 130 C188 138 176 142 164 140 C152 138 144 128 146 118 Z" fill="#2F5D50"/>
+  <!-- Arms crossed gently across chest -->
+  <path d="M162 76 C172 94 188 98 202 92 C208 90 206 80 198 82 C188 84 178 82 172 72 Z" fill="#DFA98A"/>
+  <path d="M188 76 C178 92 166 96 154 90 C148 88 150 78 158 80 C166 82 176 80 182 72 Z" fill="#E3B193"/>
+  <!-- Head -->
+  <rect x="172" y="44" width="14" height="18" rx="7" fill="#DFA98A"/>
+  <circle cx="182" cy="34" r="18" fill="#E5B496"/>
+  <path d="M164 34 C164 16 184 12 196 22 C202 28 200 36 196 40 C190 30 178 28 168 36 Z" fill="#463229"/>
+  <!-- Upward motion curve -->
+  <path d="M244 156 C250 124 248 92 238 64" stroke="#D96B52" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M231 72 L238 61 L246 70" stroke="#D96B52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Knee stability halo -->
+  <circle cx="206" cy="148" r="14" stroke="#2F5D50" stroke-width="2" stroke-dasharray="3 3" opacity="0.65"/>
+</svg>

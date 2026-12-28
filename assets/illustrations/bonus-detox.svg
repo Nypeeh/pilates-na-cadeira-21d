@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none">
+  <rect width="180" height="140" rx="18" fill="#EFE7DE"/>
+  <circle cx="90" cy="72" r="46" fill="#2F5D50" opacity="0.12"/>
+  <!-- Glass jar / tea mug with citrus & mint leaves -->
+  <rect x="64" y="52" width="52" height="58" rx="14" fill="#FAF7F4" stroke="#2F5D50" stroke-width="3"/>
+  <path d="M68 74 Q90 66 112 74 L112 96 C112 102 106 106 100 106 L80 106 C74 106 68 102 68 96 Z" fill="#5A9A78" opacity="0.75"/>
+  <!-- Citrus slice -->
+  <circle cx="104" cy="54" r="14" fill="#F2B866" stroke="#FAF7F4" stroke-width="2"/>
+  <circle cx="104" cy="54" r="8" fill="#FCE5B6"/>
+  <!-- Mint leaf -->
+  <path d="M72 52 C64 36 78 24 92 34 C94 46 84 54 72 52 Z" fill="#2F5D50"/>
+  <path d="M74 50 L86 36" stroke="#FAF7F4" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Straw -->
+  <path d="M84 52 L74 24" stroke="#D96B52" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "pilates-na-cadeira-21d-funnel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Funil interativo 39 telas + VSL 9:16 com delay + Back-Redirect /presente (Pilates na Cadeira 21D · PIL21)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

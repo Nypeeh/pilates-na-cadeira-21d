@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="none">
+  <defs>
+    <linearGradient id="bg50" x1="0" y1="0" x2="240" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7EFE7"/>
+      <stop offset="100%" stop-color="#E7DDD0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="280" rx="16" fill="url(#bg50)"/>
+  <circle cx="174" cy="76" r="58" fill="#2F5D50" opacity="0.11"/>
+  <circle cx="62" cy="218" r="54" fill="#D96B52" opacity="0.11"/>
+  <!-- Soft bun -->
+  <circle cx="120" cy="62" r="22" fill="#5A453B"/>
+  <!-- Shoulders deep sage -->
+  <path d="M40 280 C44 214 78 190 120 190 C162 190 196 214 200 280 Z" fill="#356658"/>
+  <path d="M98 190 Q120 210 142 190" stroke="#EFE7DE" stroke-width="4" stroke-linecap="round"/>
+  <!-- Neck -->
+  <rect x="108" y="156" width="24" height="38" rx="12" fill="#C98D6B"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="122" rx="40" ry="46" fill="#D29674"/>
+  <!-- Hair with subtle silver strands -->
+  <path d="M78 122 C78 82 104 68 124 70 C150 72 164 94 162 124 C152 104 136 96 118 98 C98 100 86 112 82 128 Z" fill="#5A453B"/>
+  <path d="M92 94 Q108 82 126 86" stroke="#D9D4CE" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+  <!-- Glasses / warm confident look -->
+  <circle cx="105" cy="119" r="11" stroke="#2F5D50" stroke-width="2.2" fill="#FAF7F4" fill-opacity="0.2"/>
+  <circle cx="135" cy="119" r="11" stroke="#2F5D50" stroke-width="2.2" fill="#FAF7F4" fill-opacity="0.2"/>
+  <line x1="116" y1="119" x2="124" y2="119" stroke="#2F5D50" stroke-width="2.2"/>
+  <circle cx="105" cy="119" r="2.4" fill="#2A1D18"/>
+  <circle cx="135" cy="119" r="2.4" fill="#2A1D18"/>
+  <!-- Warm smile -->
+  <path d="M107 140 Q120 150 133 140" stroke="#6E3527" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <circle cx="95" cy="133" r="5.5" fill="#D96B52" opacity="0.24"/>
+  <circle cx="145" cy="133" r="5.5" fill="#D96B52" opacity="0.24"/>
+</svg>

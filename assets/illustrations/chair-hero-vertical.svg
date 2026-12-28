@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 460" fill="none">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="320" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EFE7"/>
+      <stop offset="100%" stop-color="#E7DDD0"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="250" y1="30" x2="90" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE4D6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FAF7F4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sageOutfit" x1="110" y1="150" x2="220" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B7263"/>
+      <stop offset="100%" stop-color="#264D42"/>
+    </linearGradient>
+    <linearGradient id="woodChair" x1="80" y1="240" x2="230" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C99B72"/>
+      <stop offset="100%" stop-color="#9A6D48"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="460" rx="22" fill="url(#bgA)"/>
+  <circle cx="238" cy="96" r="118" fill="url(#sunGlow)"/>
+  <!-- Floor & rug -->
+  <ellipse cx="160" cy="414" rx="126" ry="22" fill="#DDD1C2"/>
+  <ellipse cx="160" cy="412" rx="102" ry="14" fill="#EFE7DE"/>
+  <!-- Plant silhouette left -->
+  <path d="M36 404 C36 370 52 346 58 320 C44 334 30 344 26 364 C22 380 28 394 36 404 Z" fill="#2F5D50" opacity="0.22"/>
+  <path d="M46 404 C56 376 74 358 84 334 C66 346 50 362 42 382 Z" fill="#2F5D50" opacity="0.3"/>
+  <rect x="24" y="396" width="38" height="26" rx="8" fill="#D96B52" opacity="0.35"/>
+  <!-- Soft energy halo around core -->
+  <circle cx="154" cy="242" r="56" fill="#D96B52" opacity="0.11"/>
+  <circle cx="154" cy="242" r="34" fill="#D96B52" opacity="0.14"/>
+  <!-- Wooden chair -->
+  <rect x="82" y="202" width="14" height="198" rx="7" fill="url(#woodChair)"/>
+  <rect x="82" y="206" width="14" height="84" rx="7" fill="#B5845C"/>
+  <rect x="86" y="286" width="128" height="18" rx="9" fill="url(#woodChair)"/>
+  <rect x="192" y="300" width="14" height="106" rx="7" fill="url(#woodChair)"/>
+  <rect x="96" y="338" width="104" height="8" rx="4" fill="#A67852" opacity="0.8"/>
+  <!-- Back cushion -->
+  <rect x="96" y="218" width="18" height="66" rx="9" fill="#FAF7F4" stroke="#E0D5C8" stroke-width="2"/>
+  <!-- Woman seated doing graceful Chair Pilates stretch -->
+  <!-- Back leg -->
+  <path d="M160 284 C190 284 212 292 214 316 L210 388 C210 395 202 400 194 398 L188 396 L190 326 C188 312 174 306 150 306 Z" fill="#1F4238"/>
+  <!-- Extended forward leg (pilates activation) -->
+  <path d="M148 274 C182 272 214 274 260 292 C268 295 270 305 264 311 C258 316 248 314 240 310 L182 298 L142 296 Z" fill="url(#sageOutfit)"/>
+  <!-- Bare foot / pilates sock -->
+  <path d="M258 292 C268 295 279 294 282 301 C284 307 272 314 261 311 Z" fill="#DFAA8B"/>
+  <path d="M194 388 C202 388 216 392 218 400 C219 406 204 407 190 404 Z" fill="#DFAA8B"/>
+  <!-- Torso in sage top -->
+  <path d="M126 178 C134 166 156 164 168 176 L176 266 C176 278 164 288 148 288 C130 288 118 276 118 260 Z" fill="url(#sageOutfit)"/>
+  <!-- Subtle coral sash / core activation wave -->
+  <path d="M122 238 Q148 248 174 236" stroke="#FAF7F4" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M124 250 Q148 260 172 248" stroke="#D96B52" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <!-- Left arm resting on chair -->
+  <path d="M132 184 C114 206 108 238 114 272 C116 280 126 280 128 272 C126 244 130 220 144 198 Z" fill="#DFAA8B"/>
+  <!-- Right arm gracefully lifted overhead -->
+  <path d="M162 178 C184 152 204 122 214 90 C217 81 228 84 226 94 C218 130 198 166 172 194 Z" fill="#DFAA8B"/>
+  <!-- Hand -->
+  <circle cx="221" cy="87" r="7" fill="#DFAA8B"/>
+  <!-- Neck -->
+  <rect x="140" y="150" width="16" height="24" rx="8" fill="#DFAA8B"/>
+  <!-- Hair back bun -->
+  <circle cx="122" cy="116" r="18" fill="#3A2A24"/>
+  <!-- Head -->
+  <circle cx="148" cy="128" r="26" fill="#E3B193"/>
+  <!-- Hair front waves -->
+  <path d="M122 126 C122 102 146 94 166 104 C174 108 177 118 174 126 C168 114 154 110 142 114 C132 118 128 126 126 136 Z" fill="#3A2A24"/>
+  <!-- Warm serene smile -->
+  <path d="M150 136 Q157 142 163 136" stroke="#8C4E3C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle cx="159" cy="126" r="2.2" fill="#2A1E1B"/>
+  <circle cx="164" cy="133" r="4" fill="#D96B52" opacity="0.28"/>
+  <!-- Floating gentle sparkles -->
+  <path d="M254 134 L257 142 L265 145 L257 148 L254 156 L251 148 L243 145 L251 142 Z" fill="#D96B52" opacity="0.7"/>
+  <circle cx="72" cy="132" r="5" fill="#2F5D50" opacity="0.25"/>
+  <circle cx="264" cy="212" r="6" fill="#2F5D50" opacity="0.22"/>
+</svg>

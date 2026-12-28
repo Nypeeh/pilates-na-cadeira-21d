@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none">
+  <rect width="180" height="140" rx="18" fill="#EFE7DE"/>
+  <circle cx="90" cy="70" r="46" fill="#D96B52" opacity="0.14"/>
+  <!-- Stopwatch dial -->
+  <rect x="82" y="22" width="16" height="8" rx="4" fill="#2F5D50"/>
+  <circle cx="90" cy="74" r="38" fill="#FAF7F4" stroke="#2F5D50" stroke-width="4"/>
+  <!-- 5-min highlight arc -->
+  <path d="M90 44 A30 30 0 0 1 116 59" stroke="#D96B52" stroke-width="7" stroke-linecap="round"/>
+  <line x1="90" y1="74" x2="90" y2="52" stroke="#1F2933" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="90" y1="74" x2="108" y2="64" stroke="#D96B52" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="90" cy="74" r="4.5" fill="#2F5D50"/>
+</svg>

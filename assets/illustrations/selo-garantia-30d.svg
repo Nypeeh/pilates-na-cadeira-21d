@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <circle cx="80" cy="80" r="72" fill="#2F5D50"/>
+  <circle cx="80" cy="80" r="63" fill="none" stroke="#EFE7DE" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="80" cy="80" r="54" fill="#FAF7F4"/>
+  <path d="M58 62 L74 78 L106 46" stroke="#2F5D50" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="20" fill="#D96B52">30 DIAS</text>
+  <text x="80" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="700" font-size="7.5" letter-spacing="0.9" fill="#2F5D50">GARANTIA TOTAL</text>
+</svg>

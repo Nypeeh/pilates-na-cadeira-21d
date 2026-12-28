@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <rect width="360" height="220" rx="20" fill="#F5EDE4"/>
+  <circle cx="242" cy="116" r="72" fill="#D96B52" opacity="0.1"/>
+  <ellipse cx="180" cy="196" rx="122" ry="12" fill="#E1D5C6"/>
+  <!-- Chair -->
+  <rect x="86" y="88" width="12" height="106" rx="6" fill="#B5845C"/>
+  <rect x="90" y="138" width="108" height="14" rx="7" fill="#C4956E"/>
+  <rect x="184" y="146" width="12" height="48" rx="6" fill="#B5845C"/>
+  <!-- Seated woman extending both legs forward (core powerhouse activation) -->
+  <!-- Torso slightly upright gripping seat -->
+  <path d="M114 78 C124 68 146 68 156 78 L162 138 C162 148 150 152 136 152 C122 152 110 144 110 134 Z" fill="#2F5D50"/>
+  <!-- Core activation glow -->
+  <ellipse cx="144" cy="120" rx="18" ry="12" fill="#D96B52" opacity="0.55"/>
+  <ellipse cx="144" cy="120" rx="28" ry="18" stroke="#D96B52" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+  <!-- Extended legs held up horizontally -->
+  <path d="M148 134 L264 128 C272 128 276 135 274 142 C272 147 264 148 256 147 L146 152 Z" fill="#1F4238"/>
+  <path d="M150 124 L270 112 C278 111 284 118 282 125 C280 130 272 132 264 132 L148 142 Z" fill="#2F5D50"/>
+  <!-- Feet pointed gently -->
+  <path d="M272 112 C284 108 294 112 292 120 C290 126 278 128 270 126 Z" fill="#E3B193"/>
+  <!-- Arms holding seat edge for stability -->
+  <path d="M126 88 C116 108 118 126 124 140 C126 146 136 146 136 138 C134 124 134 108 140 94 Z" fill="#DFA98A"/>
+  <!-- Head & hair -->
+  <rect x="128" y="56" width="14" height="18" rx="7" fill="#DFA98A"/>
+  <circle cx="116" cy="38" r="12" fill="#3B2922"/>
+  <circle cx="136" cy="44" r="19" fill="#E5B496"/>
+  <path d="M116 44 C118 24 140 20 152 30 C158 36 156 44 152 48 C146 38 134 34 122 44 Z" fill="#3B2922"/>
+  <path d="M138 50 Q144 54 149 50" stroke="#8A4B3A" stroke-width="2" stroke-linecap="round"/>
+  <!-- Upward lift arrows -->
+  <path d="M236 164 L236 144 M229 151 L236 143 L243 151" stroke="#2F5D50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M266 164 L266 140 M259 147 L266 139 L273 147" stroke="#D96B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

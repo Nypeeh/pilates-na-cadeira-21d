@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="none">
+  <defs>
+    <linearGradient id="bg40" x1="0" y1="0" x2="240" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5EDE4"/>
+      <stop offset="100%" stop-color="#E5DACB"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="280" rx="16" fill="url(#bg40)"/>
+  <circle cx="64" cy="74" r="60" fill="#2F5D50" opacity="0.12"/>
+  <circle cx="188" cy="216" r="56" fill="#D96B52" opacity="0.12"/>
+  <!-- Hair medium bob back -->
+  <path d="M72 110 C66 154 72 192 86 206 L154 206 C168 192 174 154 168 110 Z" fill="#4A2E23"/>
+  <!-- Shoulders terracotta activewear -->
+  <path d="M40 280 C44 214 76 190 120 190 C164 190 196 214 200 280 Z" fill="#D96B52"/>
+  <path d="M88 192 C102 214 138 214 152 192" stroke="#FAF7F4" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Neck -->
+  <rect x="108" y="156" width="24" height="38" rx="12" fill="#D79E7B"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="122" rx="40" ry="46" fill="#DDA482"/>
+  <!-- Hair front -->
+  <path d="M76 122 C74 80 104 66 134 72 C158 78 166 102 164 128 C154 106 138 96 116 98 C96 100 84 114 80 132 Z" fill="#4A2E23"/>
+  <!-- Eyes & smile -->
+  <circle cx="105" cy="118" r="2.8" fill="#2B1D18"/>
+  <circle cx="135" cy="118" r="2.8" fill="#2B1D18"/>
+  <path d="M98 109 Q105 105 112 108" stroke="#4A2E23" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M128 108 Q135 105 142 109" stroke="#4A2E23" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M107 139 Q120 149 133 139" stroke="#7E3E2E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <circle cx="95" cy="130" r="6" fill="#D96B52" opacity="0.25"/>
+  <circle cx="145" cy="130" r="6" fill="#D96B52" opacity="0.25"/>
+  <!-- Subtle leaf icon -->
+  <path d="M44 48 C56 44 64 52 62 64 C50 66 42 58 44 48 Z" fill="#2F5D50" opacity="0.5"/>
+</svg>

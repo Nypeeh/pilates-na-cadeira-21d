@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" fill="none">
+  <rect width="360" height="220" rx="20" fill="#F5EDE4"/>
+  <circle cx="290" cy="60" r="64" fill="#2F5D50" opacity="0.09"/>
+  <ellipse cx="180" cy="196" rx="110" ry="12" fill="#E1D5C6"/>
+  <!-- Chair -->
+  <rect x="118" y="106" width="12" height="88" rx="6" fill="#B5845C"/>
+  <rect x="122" y="144" width="112" height="14" rx="7" fill="#C4956E"/>
+  <rect x="218" y="152" width="12" height="44" rx="6" fill="#B5845C"/>
+  <!-- Seated woman gently stretching neck & rolling shoulders -->
+  <path d="M168 144 C196 144 218 152 220 174 L216 196 L198 196 L198 172 C194 162 182 158 160 158 Z" fill="#1F4238"/>
+  <path d="M142 82 C152 72 174 72 184 82 L188 144 C188 152 176 156 164 156 C150 156 138 150 138 140 Z" fill="#2F5D50"/>
+  <!-- Left arm hand gently guiding head tilt -->
+  <path d="M146 90 C128 86 122 68 134 52 C142 44 152 44 158 48 C154 56 144 60 142 70 C142 76 148 80 154 84 Z" fill="#DFA98A"/>
+  <!-- Right arm relaxed down -->
+  <path d="M182 88 C198 106 202 128 196 144 C194 150 186 148 186 142 C188 128 186 112 176 98 Z" fill="#DFA98A"/>
+  <!-- Neck & head tilted gently -->
+  <rect x="156" y="64" width="14" height="18" rx="7" fill="#DFA98A"/>
+  <g transform="rotate(-12 164 52)">
+    <circle cx="164" cy="52" r="20" fill="#E5B496"/>
+    <path d="M144 50 C146 30 168 24 182 36 C188 42 186 52 182 56 C176 44 162 40 150 48 Z" fill="#3D2B24"/>
+    <path d="M160 59 Q166 64 172 59" stroke="#8A4B3A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <!-- Movement arc indicator (no text) -->
+  <path d="M126 36 C140 20 174 16 196 28" stroke="#D96B52" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M192 21 L200 30 L189 32" stroke="#D96B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shoulder mobility pulse -->
+  <circle cx="186" cy="88" r="14" stroke="#D96B52" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+</svg>

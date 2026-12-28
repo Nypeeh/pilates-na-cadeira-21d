@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" fill="none">
+  <defs>
+    <linearGradient id="bg60" x1="0" y1="0" x2="240" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6EFE6"/>
+      <stop offset="100%" stop-color="#E6DBCC"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="280" rx="16" fill="url(#bg60)"/>
+  <circle cx="70" cy="70" r="58" fill="#D96B52" opacity="0.12"/>
+  <circle cx="184" cy="214" r="54" fill="#2F5D50" opacity="0.12"/>
+  <!-- Elegant silver wavy bob -->
+  <path d="M72 114 C68 148 74 176 88 186 L152 186 C166 176 172 148 168 114 Z" fill="#C9C5BF"/>
+  <!-- Shoulders soft sage & sand cardigan -->
+  <path d="M40 280 C44 214 78 190 120 190 C162 190 196 214 200 280 Z" fill="#2F5D50"/>
+  <path d="M96 190 L120 232 L144 190 Z" fill="#EFE7DE"/>
+  <!-- Neck -->
+  <rect x="108" y="156" width="24" height="38" rx="12" fill="#E3B396"/>
+  <!-- Face -->
+  <ellipse cx="120" cy="122" rx="40" ry="46" fill="#E8BA9E"/>
+  <!-- Silver hair crown -->
+  <path d="M76 120 C76 80 104 66 130 70 C156 74 166 96 164 122 C154 102 138 94 118 96 C96 98 84 110 80 126 Z" fill="#D8D4CE"/>
+  <path d="M90 88 Q120 74 150 90" stroke="#FAF7F4" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  <!-- Smiling eyes & joyful smile -->
+  <path d="M99 118 Q105 112 111 118" stroke="#362A26" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M129 118 Q135 112 141 118" stroke="#362A26" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M105 138 Q120 151 135 138" stroke="#8C4B3B" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <circle cx="94" cy="130" r="6" fill="#D96B52" opacity="0.26"/>
+  <circle cx="146" cy="130" r="6" fill="#D96B52" opacity="0.26"/>
+  <!-- Warm sun sparkle -->
+  <path d="M188 52 L191 58 L197 61 L191 64 L188 70 L185 64 L179 61 L185 58 Z" fill="#D96B52" opacity="0.7"/>
+</svg>

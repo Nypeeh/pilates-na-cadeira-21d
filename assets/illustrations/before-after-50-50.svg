@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <!-- Cool muted left lighting (Before) -->
+    <linearGradient id="bgBefore" x1="0" y1="0" x2="320" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4E7EB"/>
+      <stop offset="100%" stop-color="#CFD6DC"/>
+    </linearGradient>
+    <!-- Warm luminous right lighting (After) -->
+    <linearGradient id="bgAfter" x1="320" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF4EB"/>
+      <stop offset="100%" stop-color="#EFE2D3"/>
+    </linearGradient>
+    <radialGradient id="warmSun" cx="0.75" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#FBD8C4" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FDF4EB" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clipLeft"><rect x="0" y="0" width="320" height="360"/></clipPath>
+    <clipPath id="clipRight"><rect x="320" y="0" width="320" height="360"/></clipPath>
+  </defs>
+
+  <!-- LEFT HALF: BEFORE (Cool light, slouched, fatigue, belly discomfort on same chair) -->
+  <g clip-path="url(#clipLeft)">
+    <rect x="0" y="0" width="320" height="360" fill="url(#bgBefore)"/>
+    <!-- Same window frame in cool tone -->
+    <rect x="30" y="34" width="106" height="136" rx="10" fill="#EDF0F2" stroke="#BCC4CC" stroke-width="3"/>
+    <line x1="83" y1="34" x2="83" y2="170" stroke="#BCC4CC" stroke-width="2.5"/>
+    <line x1="30" y1="102" x2="136" y2="102" stroke="#BCC4CC" stroke-width="2.5"/>
+    <!-- Floor -->
+    <rect x="0" y="294" width="320" height="66" fill="#C4CCD3"/>
+    <ellipse cx="164" cy="316" rx="106" ry="15" fill="#B5BFC8"/>
+    <!-- Same wooden chair (desaturated cool wood) -->
+    <rect x="92" y="160" width="12" height="150" rx="6" fill="#8C837B"/>
+    <rect x="96" y="226" width="118" height="15" rx="7" fill="#9E958D"/>
+    <rect x="198" y="236" width="12" height="76" rx="6" fill="#8C837B"/>
+    <!-- Same woman slouched & tired -->
+    <!-- Legs slumped -->
+    <path d="M168 228 C196 228 218 242 216 298 L196 298 L194 252 C190 244 176 242 156 242 Z" fill="#52606D"/>
+    <path d="M180 296 C192 296 208 298 212 306 L176 306 Z" fill="#CFA68E"/>
+    <!-- Slouched torso (bloated/heavy posture, dull slate-green top) -->
+    <path d="M126 146 C138 134 166 138 176 154 C194 176 196 206 184 226 C174 236 142 238 124 226 C114 212 114 170 126 146 Z" fill="#6B7C78"/>
+    <!-- Subtle discomfort pulse around belly/lower back -->
+    <circle cx="176" cy="198" r="22" fill="#B85C5C" opacity="0.22"/>
+    <circle cx="122" cy="204" r="16" fill="#B85C5C" opacity="0.18"/>
+    <!-- Arm resting heavily on lower back / belly -->
+    <path d="M144 156 C134 178 144 198 168 202 C176 204 178 194 170 192 C154 188 150 176 156 160 Z" fill="#CFA68E"/>
+    <!-- Forward head (fatigue) -->
+    <rect x="150" y="122" width="14" height="20" rx="7" fill="#CFA68E"/>
+    <circle cx="136" cy="96" r="14" fill="#433834"/>
+    <circle cx="162" cy="108" r="22" fill="#D5AE97"/>
+    <path d="M140 106 C142 86 166 80 180 92 C186 98 184 106 180 110 C174 100 160 96 146 106 Z" fill="#433834"/>
+    <!-- Tired downward brow & slight frown -->
+    <path d="M168 106 L176 108" stroke="#3B312E" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M164 118 Q170 115 175 118" stroke="#7A5248" stroke-width="2" stroke-linecap="round"/>
+    <!-- Fatigue cloud lines -->
+    <path d="M196 86 Q204 80 212 86" stroke="#7B8794" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M202 98 Q210 92 218 98" stroke="#7B8794" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- RIGHT HALF: AFTER (Warm sunlit room, tall posture, energized Chair Pilates on SAME chair) -->
+  <g clip-path="url(#clipRight)">
+    <rect x="320" y="0" width="320" height="360" fill="url(#bgAfter)"/>
+    <rect x="320" y="0" width="320" height="360" fill="url(#warmSun)"/>
+    <!-- Same window frame in warm sunlight -->
+    <rect x="498" y="34" width="106" height="136" rx="10" fill="#FFFDF9" stroke="#DFCCB7" stroke-width="3"/>
+    <line x1="551" y1="34" x2="551" y2="170" stroke="#DFCCB7" stroke-width="2.5"/>
+    <line x1="498" y1="102" x2="604" y2="102" stroke="#DFCCB7" stroke-width="2.5"/>
+    <!-- Potted sage plant -->
+    <path d="M582 292 C584 266 598 250 606 232 C592 242 580 256 576 276 Z" fill="#2F5D50" opacity="0.45"/>
+    <rect x="568" y="286" width="32" height="22" rx="7" fill="#D96B52" opacity="0.55"/>
+    <!-- Floor -->
+    <rect x="320" y="294" width="320" height="66" fill="#E6D9C9"/>
+    <ellipse cx="476" cy="316" rx="106" ry="15" fill="#D8C7B4"/>
+    <!-- Same wooden chair (warm rich oak) -->
+    <rect x="404" y="160" width="12" height="150" rx="6" fill="#B5845C"/>
+    <rect x="408" y="226" width="118" height="15" rx="7" fill="#C99B72"/>
+    <rect x="510" y="236" width="12" height="76" rx="6" fill="#B5845C"/>
+    <!-- Radiant vitality aura -->
+    <circle cx="468" cy="186" r="64" fill="#D96B52" opacity="0.1"/>
+    <!-- Same woman tall, toned, doing Chair Pilates leg & arm lift -->
+    <!-- Supporting leg -->
+    <path d="M474 228 C500 228 516 240 516 298 L498 298 L496 250 C492 242 480 240 462 240 Z" fill="#1F4238"/>
+    <!-- Extended active leg -->
+    <path d="M466 218 L566 232 C574 234 576 244 568 248 C560 251 550 248 542 246 L462 238 Z" fill="#2F5D50"/>
+    <path d="M566 232 C576 232 584 236 582 244 C580 249 570 250 562 247 Z" fill="#E3B193"/>
+    <!-- Tall aligned torso in vibrant deep sage -->
+    <path d="M442 132 C450 122 470 122 480 132 L486 218 C486 228 474 234 460 234 C446 234 434 226 436 214 Z" fill="#2F5D50"/>
+    <!-- Subtle waist contour / energy lines -->
+    <path d="M440 192 Q462 200 482 190" stroke="#FAF7F4" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+    <path d="M442 202 Q462 210 480 200" stroke="#D96B52" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <!-- Right arm lifted gracefully overhead -->
+    <path d="M474 134 C494 110 510 86 520 58 C523 50 534 54 530 64 C520 96 502 126 482 148 Z" fill="#E3B193"/>
+    <circle cx="526" cy="57" r="6" fill="#E3B193"/>
+    <!-- Left arm poised on chair -->
+    <path d="M446 140 C432 162 428 190 432 218 C434 226 444 226 444 218 C442 192 444 170 456 150 Z" fill="#DFA98A"/>
+    <!-- Tall neck & head -->
+    <rect x="454" y="106" width="14" height="20" rx="7" fill="#E3B193"/>
+    <circle cx="438" cy="80" r="14" fill="#3D2B24"/>
+    <circle cx="462" cy="88" r="22" fill="#E8BA9E"/>
+    <path d="M440 86 C442 66 466 60 480 72 C486 78 484 86 480 90 C474 80 460 76 446 86 Z" fill="#3D2B24"/>
+    <!-- Joyful eyes & radiant smile -->
+    <path d="M466 86 Q471 82 476 86" stroke="#2D1E1A" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M464 96 Q472 103 479 96" stroke="#8C4B3B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <circle cx="476" cy="93" r="4.5" fill="#D96B52" opacity="0.3"/>
+    <!-- Sparkles -->
+    <path d="M558 104 L561 111 L568 114 L561 117 L558 124 L555 117 L548 114 L555 111 Z" fill="#D96B52" opacity="0.8"/>
+    <path d="M372 78 L374 83 L379 85 L374 87 L372 92 L370 87 L365 85 L370 83 Z" fill="#2F5D50" opacity="0.55"/>
+  </g>
+
+  <!-- Crisp center divider line -->
+  <line x1="320" y1="0" x2="320" y2="360" stroke="#FAF7F4" stroke-width="4"/>
+</svg>
