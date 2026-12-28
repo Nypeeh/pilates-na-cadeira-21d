@@ -1291,15 +1291,23 @@ a {
   object-fit: cover;
   border: 0;
 }
+.pnc-vsl-poster {
+  z-index: 2;
+  transition: opacity 0.25s ease;
+}
+.pnc-vsl-poster.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
 .pnc-vsl-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 34, 30, 0.45) 0%, rgba(20, 34, 30, 0.2) 45%, rgba(20, 34, 30, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(20, 34, 30, 0.22) 0%, rgba(20, 34, 30, 0.14) 48%, rgba(20, 34, 30, 0.72) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 20px;
+  justify-content: flex-end;
+  padding: 20px 18px 34px;
   text-align: center;
   color: #FAF7F4;
   z-index: 3;
@@ -1313,11 +1321,11 @@ a {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 18px 22px;
+  gap: 8px;
+  padding: 16px 22px;
   border-radius: 20px;
-  background: rgba(217, 107, 82, 0.94);
-  border: 2px solid rgba(250, 247, 244, 0.75);
+  background: rgba(217, 107, 82, 0.95);
+  border: 2px solid rgba(250, 247, 244, 0.82);
   color: #FFFFFF;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
   transition: transform 0.18s ease;
@@ -1325,9 +1333,19 @@ a {
 .pnc-vsl-play-btn:hover {
   transform: scale(1.04);
 }
+.pnc-vsl-play-label {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.pnc-vsl-play-sub {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.92;
+}
 .pnc-vsl-play-circle {
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: #FAF7F4;
   color: var(--coral-dark);
@@ -1356,7 +1374,7 @@ a {
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
-  background: rgba(20, 34, 30, 0.76);
+  background: rgba(20, 34, 30, 0.78);
   color: #FAF7F4;
   padding: 6px 12px;
   border-radius: 999px;
@@ -1364,6 +1382,11 @@ a {
   font-weight: 700;
   white-space: nowrap;
   backdrop-filter: blur(6px);
+  transition: opacity 0.25s ease;
+}
+.pnc-vsl-sound-pill.is-hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Confetes Canvas */

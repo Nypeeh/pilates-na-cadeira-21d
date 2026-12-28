@@ -1964,9 +1964,9 @@
   }
 
   function renderStep39VslOffer() {
-    var vslCfg = CFG.vsl || { delaySeconds: 309, durationSeconds: 487, fakeBarAlpha: 2.0 };
-    var delaySec = Number(vslCfg.delaySeconds) || 309;
-    var durSec = Number(vslCfg.durationSeconds) || 487;
+    var vslCfg = CFG.vsl || { delaySeconds: 349, durationSeconds: 527, fakeBarAlpha: 2.0 };
+    var delaySec = Number(vslCfg.delaySeconds) || 349;
+    var durSec = Number(vslCfg.durationSeconds) || 527;
     var alpha = Number(vslCfg.fakeBarAlpha) || 2.0;
 
     var qs = new URLSearchParams(window.location.search);
@@ -1987,14 +1987,18 @@
         '<iframe class="pnc-vsl-iframe" id="pnc-vsl-iframe" src="' + esc(vslCfg.embedUrl) + '" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     } else if (vslCfg.videoUrl) {
       playerInnerHtml =
-        '<video class="pnc-vsl-video" id="pnc-vsl-video" playsinline preload="metadata" poster="' + esc(vslCfg.posterUrl || "") + '">' +
+        '<video class="pnc-vsl-video" id="pnc-vsl-video" playsinline webkit-playsinline preload="metadata" poster="' + esc(vslCfg.posterUrl || "") + '">' +
         '<source src="' + esc(vslCfg.videoUrl) + '" type="video/mp4" />' +
         "</video>" +
+        (vslCfg.posterUrl
+          ? '<img class="pnc-vsl-poster" id="pnc-vsl-poster" src="' + esc(vslCfg.posterUrl) + '" alt="Cláudia Martins apresentando o Pilates na Cadeira 21D" width="540" height="960" decoding="async" fetchpriority="high" />'
+          : "") +
         '<div class="pnc-vsl-sound-pill" id="pnc-vsl-sound">🔊 Ligue o som para ouvir seu resultado</div>' +
         '<div class="pnc-vsl-overlay" id="pnc-vsl-overlay">' +
         '<button type="button" class="pnc-vsl-play-btn" id="pnc-vsl-play-btn">' +
         '<span class="pnc-vsl-play-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>' +
-        '<span style="font-size:14px;font-weight:800;">Toque para assistir (com som)</span>' +
+        '<span class="pnc-vsl-play-label" id="pnc-vsl-play-label">Toque para assistir com som</span>' +
+        '<span class="pnc-vsl-play-sub">Protocolo Fibras Profundas · 7 min/dia</span>' +
         "</button></div>" +
         '<div class="pnc-vsl-fakebar"><div class="pnc-vsl-fakebar-fill" id="pnc-vsl-fakefill"></div></div>';
     } else {
@@ -2093,25 +2097,44 @@
     }
 
     var videoEl = document.getElementById("pnc-vsl-video");
+    var posterEl = document.getElementById("pnc-vsl-poster");
     var overlayEl = document.getElementById("pnc-vsl-overlay");
     var playBtn = document.getElementById("pnc-vsl-play-btn");
+    var playLabel = document.getElementById("pnc-vsl-play-label");
     var fakeFill = document.getElementById("pnc-vsl-fakefill");
     var soundPill = document.getElementById("pnc-vsl-sound");
     var playerReportedTime = false;
+    var vslPlayTracked = false;
 
     if (videoEl) {
-      playBtn.addEventListener("click", function () {
-        videoEl.play().catch(function () {});
+      function startVslPlayback() {
+        videoEl.muted = false;
+        var p = videoEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            overlayEl.classList.remove("is-hidden");
+          });
+        }
         overlayEl.classList.add("is-hidden");
-        if (soundPill) soundPill.textContent = "▶ Assistindo explicação do plano";
-        TRACK.track("VSLPlay", { mode: "html5" });
+        if (soundPill) soundPill.classList.add("is-hidden");
+        if (!vslPlayTracked) {
+          vslPlayTracked = true;
+          TRACK.track("VSLPlay", { mode: "html5" });
+        }
+      }
+
+      playBtn.addEventListener("click", startVslPlayback);
+      videoEl.addEventListener("playing", function () {
+        if (posterEl) posterEl.classList.add("is-hidden");
+        overlayEl.classList.add("is-hidden");
+        if (soundPill) soundPill.classList.add("is-hidden");
       });
       videoEl.addEventListener("click", function () {
         if (videoEl.paused) {
-          videoEl.play().catch(function () {});
-          overlayEl.classList.add("is-hidden");
+          startVslPlayback();
         } else {
           videoEl.pause();
+          if (playLabel) playLabel.textContent = "Continuar assistindo (com som)";
           overlayEl.classList.remove("is-hidden");
         }
       });
@@ -2152,7 +2175,7 @@
       revealOffer(false);
     } else if (revelarParam === "festa") {
       addTimeout(function () { revealOffer(true); }, 1200);
-    } else {
+    } else if (vslCfg.embedUrl) {
       addTimeout(function () {
         if (!playerReportedTime) revealOffer(true);
       }, delaySec * 1000);
