@@ -22,13 +22,13 @@ window.PNC_CONFIG = {
   },
 
   // Configuração do Player VSL 9:16 (Tela 39)
-  // Delay oficial da VSL: 349s (05:49, no fim de "por apenas 37 reais e 90 centavos.")
+  // Delay oficial da VSL v2: 327s (05:27, no fim de "37 reais e 90 centavos")
   vsl: {
     videoUrl: "./assets/video/pil-vsl-916.mp4",
     embedUrl: "",
     posterUrl: "./assets/video/vsl-poster.webp",
-    delaySeconds: 349,
-    durationSeconds: 527,
+    delaySeconds: 327,
+    durationSeconds: 490,
     fakeBarAlpha: 2.0,
   },
 

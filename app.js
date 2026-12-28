@@ -1964,9 +1964,9 @@
   }
 
   function renderStep39VslOffer() {
-    var vslCfg = CFG.vsl || { delaySeconds: 349, durationSeconds: 527, fakeBarAlpha: 2.0 };
-    var delaySec = Number(vslCfg.delaySeconds) || 349;
-    var durSec = Number(vslCfg.durationSeconds) || 527;
+    var vslCfg = CFG.vsl || { delaySeconds: 327, durationSeconds: 490, fakeBarAlpha: 2.0 };
+    var delaySec = Number(vslCfg.delaySeconds) || 327;
+    var durSec = Number(vslCfg.durationSeconds) || 490;
     var alpha = Number(vslCfg.fakeBarAlpha) || 2.0;
 
     var qs = new URLSearchParams(window.location.search);
