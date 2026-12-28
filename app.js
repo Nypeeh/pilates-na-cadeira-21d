@@ -1965,9 +1965,9 @@
   }
 
   function renderStep39VslOffer() {
-    var vslCfg = CFG.vsl || { delaySeconds: 327, durationSeconds: 490, fakeBarAlpha: 2.0 };
-    var delaySec = Number(vslCfg.delaySeconds) || 327;
-    var durSec = Number(vslCfg.durationSeconds) || 490;
+    var vslCfg = CFG.vsl || { delaySeconds: 325, durationSeconds: 488, fakeBarAlpha: 2.0 };
+    var delaySec = Number(vslCfg.delaySeconds) || 325;
+    var durSec = Number(vslCfg.durationSeconds) || 488;
     var alpha = Number(vslCfg.fakeBarAlpha) || 2.0;
 
     // Limpa chave antiga persistida em localStorage para destravar navegadores de preview
