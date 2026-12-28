@@ -1272,14 +1272,19 @@ a {
    ========================================================================== */
 .pnc-vsl-shell {
   width: 100%;
-  max-width: min(100%, 46vh);
-  margin: 0 auto 18px;
+  max-width: min(100%, 38vh);
+  margin: 0 auto 16px;
   border-radius: 20px;
   overflow: hidden;
   background: #14221E;
   box-shadow: var(--shadow-lg);
   position: relative;
   aspect-ratio: 9 / 16;
+}
+@media (min-width: 768px) {
+  .pnc-vsl-shell {
+    max-width: min(100%, 37vh);
+  }
 }
 .pnc-vsl-video,
 .pnc-vsl-iframe,
