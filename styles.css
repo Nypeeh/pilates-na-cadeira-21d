@@ -1325,13 +1325,15 @@ a {
 }
 @keyframes pncSoundCardPulse {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 0 0 rgba(255, 255, 255, 0.62);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 0 0 0 rgba(255, 255, 255, 0.70);
   }
   50% {
-    transform: scale(1.035);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50), 0 0 0 11px rgba(255, 255, 255, 0);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50), 0 0 0 12px rgba(255, 255, 255, 0);
   }
+}
+@keyframes pncSoundIconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
 }
 @keyframes pncSoundWavePulse {
   0%, 100% { opacity: 0.35; }
@@ -1346,8 +1348,8 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  width: min(88%, 268px);
-  padding: 16px 18px 17px;
+  width: min(91%, 280px);
+  padding: 15px 14px 16px;
   border-radius: 22px;
   background: linear-gradient(180deg, #E2745A 0%, #C8543B 100%);
   border: 2.5px solid rgba(255, 255, 255, 0.96);
@@ -1359,8 +1361,11 @@ a {
 .pnc-vsl-overlay.is-unmute-mode .pnc-vsl-play-btn {
   animation: pncSoundCardPulse 1.95s ease-in-out infinite;
 }
+.pnc-vsl-overlay.is-unmute-mode .pnc-vsl-play-circle {
+  animation: pncSoundIconPulse 1.95s ease-in-out infinite;
+}
 .pnc-vsl-play-btn:hover {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 .pnc-vsl-play-kicker {
   display: inline-flex;
@@ -1384,8 +1389,8 @@ a {
   animation: pncLiveBlink 1.3s ease-in-out infinite;
 }
 .pnc-vsl-play-circle {
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background: #FFFFFF;
   color: #C8543B;
@@ -1404,10 +1409,10 @@ a {
   animation: pncSoundWavePulse 1.2s ease-in-out 0.25s infinite;
 }
 .pnc-vsl-play-label {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.22;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
 }
 .pnc-vsl-play-sub {
@@ -1453,6 +1458,7 @@ a {
 }
 @media (prefers-reduced-motion: reduce) {
   .pnc-vsl-overlay.is-unmute-mode .pnc-vsl-play-btn,
+  .pnc-vsl-overlay.is-unmute-mode .pnc-vsl-play-circle,
   .pnc-vsl-live-dot,
   .pnc-vsl-svg-sound .pnc-wave-1,
   .pnc-vsl-svg-sound .pnc-wave-2 {
