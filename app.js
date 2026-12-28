@@ -13,7 +13,8 @@
     goToCheckout: function () {},
   };
 
-  var STATE_KEY = "pnc_quiz_state_v2";
+  var STATE_KEY = "pnc_quiz_state_v3";
+  var STEP_KEY = "pnc_quiz_step_v3";
   var OFFER_KEY = "pnc_oferta_liberada_v2";
 
   var appEl = document.getElementById("pnc-app");
@@ -26,35 +27,36 @@
   var activeTimers = [];
   var backRedirectArmed = false;
   var offerUnlockedInSession = false;
+  var historyDepth = 0;
 
   function loadState() {
     var def = {
-      ageRange: "40–49 anos",
-      goal: "Secar barriga e desinchar",
-      experience: "Nunca pratiquei, mas tenho vontade",
-      bodyType: "Falsa magra (barriga saliente)",
-      complaints: ["Barriga inchada e flacidez na cintura"],
-      bodyRegions: ["Barriga e Pochete"],
+      ageRange: "",
+      goal: "",
+      experience: "",
+      bodyType: "",
+      complaints: [],
+      bodyRegions: [],
       testNeck: "",
       testLegs: "",
       testStairs: "",
-      weightChange: "Engordo fácil, principalmente na barriga",
+      weightChange: "",
       biotype: "Endomorfo",
       pride: "",
-      painAreas: ["Joelhos", "Lombar"],
-      startPace: "Bem suave e acolhedor",
-      dailyRoutine: "Totalmente sedentária",
-      preferredSlot: "Manhã (logo ao acordar)",
+      painAreas: [],
+      startPace: "",
+      dailyRoutine: "",
+      preferredSlot: "",
       heightCm: 162,
       weightKg: 72,
       exactAge: 46,
-      goalWeightKg: 64,
-      idealBody: "Mais leve e desinchada",
-      eatingHabit: "Belisco doces ou pães por estresse",
-      energyWater: "Energia oscila muito durante o dia",
-      energyLabel: "Oscilante",
-      waterLabel: "Moderada",
-      readiness: "Sim, quero começar ainda hoje!",
+      goalWeightKg: null,
+      idealBody: "",
+      eatingHabit: "",
+      energyWater: "",
+      energyLabel: "",
+      waterLabel: "",
+      readiness: "",
     };
     try {
       var raw = sessionStorage.getItem(STATE_KEY);
@@ -68,6 +70,7 @@
   function saveState() {
     try {
       sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
+      sessionStorage.setItem(STEP_KEY, String(currentStep));
     } catch (_) {}
   }
 
@@ -123,12 +126,36 @@
     return (Number(weightKg) || 72) / (h * h);
   }
 
+  function minSafeGoalWeight(heightCm) {
+    var h = (Number(heightCm) || 162) / 100;
+    return Math.max(40, Math.ceil(18.5 * h * h));
+  }
+
+  function computeSuggestedGoal(weightKg, heightCm) {
+    var w = Number(weightKg) || 72;
+    var minSafe = minSafeGoalWeight(heightCm);
+    var bmi = calcBmi(w, heightCm);
+    if (bmi <= 20.5 || w <= minSafe) {
+      return Math.max(minSafe, w);
+    }
+    var conservativeDrop = Math.min(6, Math.max(2, Math.round(w * 0.06)));
+    return Math.max(minSafe, w - conservativeDrop);
+  }
+
+  function hasNoPainSelected() {
+    var pains = state.painAreas || [];
+    return (
+      !pains.length ||
+      (pains.length === 1 && pains[0].toLowerCase().indexOf("nenhuma") !== -1)
+    );
+  }
+
   function hasHormonalSignals() {
     var list = state.complaints || [];
-    if (!list.length) return true;
+    if (!list.length) return false;
     return list.some(function (val) {
       var item = (DATA.complaints || []).find(function (c) { return c.value === val; });
-      return !item || item.hormonalSignal !== false;
+      return !!(item && item.hormonalSignal === true);
     });
   }
 
@@ -191,7 +218,7 @@
       label: "faixa de atenção redobrada",
       alert: "Protocolo 100% adaptado na cadeira com impacto zero",
       detail:
-        "Seu plano foi calibrado para proteger joelhos e coluna enquanto desperta suas fibras profundas de forma progressiva, leve e segura em casa.",
+        "No app, você pode ativar versões adaptadas para proteger joelhos, lombar e ombros enquanto desperta suas fibras profundas de forma progressiva, leve e segura em casa.",
     };
   }
 
@@ -220,20 +247,34 @@
     backRedirectArmed = true;
     try {
       window.history.pushState(
-        { pncBackGuard: true, step: 39, offerUnlocked: true },
+        { pncBackGuard: true, pncStep: 39, pncDepth: historyDepth + 1, offerUnlocked: true },
         "",
         window.location.href
       );
     } catch (_) {}
-
-    window.addEventListener("popstate", function () {
-      if (currentStep === 39 && offerUnlockedInSession) {
-        var utms = TRACK.buildQueryString();
-        var dest = TRACK.resolvePresentePath() + (utms ? "?" + utms : "");
-        window.location.replace(dest);
-      }
-    });
   }
+
+  // Navegação integrada com o botão Voltar do navegador/celular (Telas 2 a 38)
+  // e back-redirect /presente EXCLUSIVAMENTE na Tela 39 após o delay da oferta.
+  window.addEventListener("popstate", function (ev) {
+    if (currentStep === 39 && offerUnlockedInSession && backRedirectArmed) {
+      var utms = TRACK.buildQueryString();
+      var dest = TRACK.resolvePresentePath() + (utms ? "?" + utms : "");
+      window.location.replace(dest);
+      return;
+    }
+
+    if (ev.state && typeof ev.state.pncStep === "number") {
+      historyDepth = Math.max(0, Number(ev.state.pncDepth) || 0);
+      var target = ev.state.pncStep;
+      if (target === 33) target = 32;
+      if (target === 36) target = 35;
+      goToStep(target, { fromPopState: true });
+    } else if (currentStep > 1 && currentStep < 39) {
+      var fallback = currentStep === 34 ? 32 : currentStep === 37 ? 35 : currentStep - 1;
+      goToStep(fallback, { fromPopState: true });
+    }
+  });
 
   function updateChrome() {
     var showBack = currentStep > 1 && currentStep < 39 && currentStep !== 33 && currentStep !== 36;
@@ -249,10 +290,31 @@
     }
   }
 
-  function goToStep(stepNum) {
+  function goToStep(stepNum, opts) {
+    var options = opts || {};
     clearStepTimers();
     currentStep = Math.max(1, Math.min(DATA.totalSteps, stepNum));
     saveState();
+
+    if (!options.fromPopState) {
+      try {
+        if (options.replaceHistory || currentStep === 1 || currentStep === 33 || currentStep === 36) {
+          window.history.replaceState(
+            { pncStep: currentStep, pncDepth: historyDepth },
+            "",
+            window.location.href
+          );
+        } else if (currentStep >= 2 && currentStep <= 39) {
+          historyDepth += 1;
+          window.history.pushState(
+            { pncStep: currentStep, pncDepth: historyDepth },
+            "",
+            window.location.href
+          );
+        }
+      } catch (_) {}
+    }
+
     updateChrome();
     window.scrollTo({ top: 0, behavior: "instant" });
 
@@ -386,7 +448,7 @@
         '<section class="pnc-step">' +
         '<h1 class="pnc-title">Desafio <span class="hl">Pilates na Cadeira</span> para Mulheres</h1>' +
         '<p class="pnc-sub" style="margin-bottom:10px;">Comece hoje, <strong>' + hoje + '</strong>, em apenas <strong>7 minutos por dia</strong> e sinta seu corpo responder em 2 semanas.</p>' +
-        '<div style="text-align:center;"><span class="pnc-badge"><span class="pnc-dot"></span>⏱ Teste rápido de memória · toque na sua idade 👇</span></div>' +
+        '<div style="text-align:center;"><span class="pnc-badge"><span class="pnc-dot"></span>⏱ Avaliação rápida (2 min) · toque na sua idade 👇</span></div>' +
         '<div class="t1b-grid pnc-stagger">' +
         cards
           .map(function (c) {
@@ -399,7 +461,7 @@
           })
           .join("") +
         "</div>" +
-        '<div class="pnc-trust-banner">Receba um protocolo de 7 min/dia para sua idade e objetivo. No final, seus sinais e plano gratuito.</div>' +
+        '<div class="pnc-trust-banner">Avaliação gratuita de 2 min para sua idade e objetivo. No final, o resumo completo do seu perfil.</div>' +
         '<p class="pnc-privacy-note">🔒 Respostas privadas · Responda sozinha e de memória.</p>' +
         "</section>";
     } else {
@@ -413,7 +475,7 @@
         '<section class="pnc-step">' +
         '<div style="text-align:center;"><span class="pnc-badge pnc-badge-coral"><span class="pnc-dot"></span>7 min/dia em casa · sem deitar no chão</span></div>' +
         '<h1 class="pnc-title">Pilates na Cadeira para <span class="hl">Destravar a Barriga</span> Depois dos 30</h1>' +
-        '<p class="pnc-sub">Responda sozinha e de memória em menos de 1 minuto. Escolha sua idade para montar seu plano gratuito:</p>' +
+        '<p class="pnc-sub">Avaliação rápida (2 min), respondida sozinha e de memória. Escolha sua idade para iniciar sua avaliação gratuita:</p>' +
         '<div class="t1a-grid">' +
         '<div class="t1a-options pnc-stagger">' +
         rows
@@ -427,7 +489,7 @@
         "</div>" +
         '<img src="./assets/photos/hero-chair-vertical.webp" alt="Mulher praticando Pilates na Cadeira em casa" class="t1a-photo" width="480" height="640" />' +
         "</div>" +
-        '<div class="pnc-trust-banner">✨ Sem equipamentos, sem impacto nos joelhos · Plano personalizado grátis no final</div>' +
+        '<div class="pnc-trust-banner">✨ Sem equipamentos, sem impacto nos joelhos · Avaliação gratuita com resumo imediato no final</div>' +
         '<p class="pnc-privacy-note">🔒 Suas respostas são 100% privadas · Você pode responder sentada aí mesmo.</p>' +
         "</section>";
     }
@@ -441,18 +503,19 @@
 
   // TELA 2 — Boas-vindas
   function renderStep2Welcome() {
+    var ageLabel = state.ageRange || "sua faixa etária";
     appEl.innerHTML =
       '<section class="pnc-step">' +
-      '<div style="text-align:center;"><span class="pnc-badge">🌿 Plano calibrado para ' + esc(state.ageRange) + "</span></div>" +
+      '<div style="text-align:center;"><span class="pnc-badge">🌿 Avaliação para ' + esc(ageLabel) + "</span></div>" +
       '<h1 class="pnc-title">Perfeito! Bem-vinda ao <span class="hl-sage">Pilates na Cadeira 21D</span></h1>' +
-      '<p class="pnc-sub">Preparamos um teste rápido de memória para mulheres de <strong>' + esc(state.ageRange) + '</strong> que querem firmar e fortalecer o corpo sem impacto.</p>' +
+      '<p class="pnc-sub">Preparamos uma avaliação rápida de memória para mulheres de <strong>' + esc(ageLabel) + '</strong> que querem firmar e fortalecer o corpo sem impacto.</p>' +
       '<div class="pnc-card pnc-card-sage" style="margin-bottom:16px;">' +
       '<ul class="pnc-list pnc-stagger">' +
       '<li><span class="pnc-list-ico">🪑</span><span><strong>Só uma cadeira comum:</strong> sem academia, sem aparelho e sem deitar no chão.</span></li>' +
-      '<li><span class="pnc-list-ico">⏱️</span><span><strong>Apenas 7 minutos por dia:</strong> aulas guiadas passo a passo para caber na sua rotina.</span></li>' +
+      '<li><span class="pnc-list-ico">⏱️</span><span><strong>Apenas 7 minutos por dia:</strong> treinos ilustrados com voz guiada passo a passo para caber na sua rotina.</span></li>' +
       '<li><span class="pnc-list-ico">🔥</span><span><strong>Foco nas fibras profundas:</strong> acorda o Powerhouse sem castigar joelhos nem lombar.</span></li>' +
       "</ul></div>" +
-      '<button type="button" class="pnc-btn pnc-btn-primary" id="btn-next">Começar Meu Teste →</button>' +
+      '<button type="button" class="pnc-btn pnc-btn-primary" id="btn-next">Começar Minha Avaliação →</button>' +
       "</section>";
     document.getElementById("btn-next").addEventListener("click", function () { goToStep(3); });
   }
@@ -607,7 +670,7 @@
       '<section class="pnc-step">' +
       '<div style="text-align:center;"><span class="pnc-badge">🎯 Foco personalizado</span></div>' +
       '<h1 class="pnc-title">Em quais <span class="hl">regiões do corpo</span> você quer ver mudança?</h1>' +
-      '<p class="pnc-sub">Toque em quantas regiões desejar — vamos priorizá-las nos seus 7 minutos diários.</p>' +
+      '<p class="pnc-sub">Toque em quantas regiões desejar para montar o resumo do seu perfil — no app você percorre os 21 dias completos, escolhe seu ritmo e ativa adaptações para joelho, lombar ou ombro.</p>' +
       '<div class="pnc-options-grid pnc-stagger" style="margin-bottom:16px;">' +
       DATA.bodyRegions
         .map(function (r, i) {
@@ -663,7 +726,7 @@
       '<section class="pnc-step">' +
       '<div style="text-align:center;"><span class="pnc-badge pnc-badge-coral">🪑 Desafio 21 Dias na cadeira</span></div>' +
       '<h1 class="pnc-title">Firmeza, postura e leveza em <span class="hl">7 minutos por dia</span></h1>' +
-      '<p class="pnc-sub">Aulas curtas e guiadas com foco em <strong>' + esc(focusText) + '</strong>, sentada ou apoiada na cadeira da sua sala.</p>' +
+      '<p class="pnc-sub">Treinos ilustrados com voz guiada focados em <strong>' + esc(focusText) + '</strong>, sentada ou apoiada na cadeira da sua sala.</p>' +
       '<div class="pnc-chips">' +
       '<span class="pnc-chip">⏱️ 7 min/dia</span>' +
       '<span class="pnc-chip">🪑 Só uma cadeira</span>' +
@@ -809,7 +872,7 @@
       '<section class="pnc-step">' +
       '<div style="text-align:center;"><span class="pnc-badge">🛡️ Versões adaptadas</span></div>' +
       '<h1 class="pnc-title">Você sente dor ou sensibilidade em <span class="hl-sage">alguma destas áreas</span>?</h1>' +
-      '<p class="pnc-sub">No aplicativo você poderá ativar a versão adaptada para proteger cada área marcada.</p>' +
+      '<p class="pnc-sub">No aplicativo você escolhe e ativa com 1 toque a versão adaptada para joelho, lombar ou ombro/cervical sempre que precisar.</p>' +
       '<div class="pnc-options pnc-stagger" style="margin-bottom:14px;">' +
       DATA.painAreas
         .map(function (p, i) {
@@ -882,7 +945,7 @@
       '<div class="pnc-compare-price">R$ 400<span style="font-size:12px;font-family:var(--font-sans);">/mês</span></div>' +
       '<div style="font-size:11.5px;font-weight:800;color:var(--danger);margin-top:-4px;">= R$ 4.800 em 1 ano</div>' +
       '<ul class="pnc-compare-list">' +
-      '<li>❌ Aula + deslocamento</li>' +
+      '<li>❌ Sessão + deslocamento</li>' +
       '<li>❌ Com hora marcada</li>' +
       '<li>❌ Mensalidade todo mês</li>' +
       '<li>❌ Parou de pagar, parou</li>' +
@@ -910,7 +973,7 @@
       '<section class="pnc-step">' +
       '<div style="text-align:center;"><span class="pnc-badge">🎚️ Calibração inicial</span></div>' +
       '<h1 class="pnc-title">Em qual ritmo você prefere <span class="hl-sage">começar a Semana 1</span>?</h1>' +
-      '<p class="pnc-sub">Você pode escolher a versão adaptada ou completa quando quiser no app.</p>' +
+      '<p class="pnc-sub">No app, você escolhe o seu ritmo em cada treino e ativa adaptações para joelho, lombar ou ombro sempre que precisar.</p>' +
       renderSingleOptions(DATA.startPaces, "startPace") +
       "</section>";
     bindSingleOptions(DATA.startPaces, "startPace");
@@ -1014,7 +1077,7 @@
       '<section class="pnc-step">' +
       '<div style="text-align:center;"><span class="pnc-badge">✅ Reta final · seu plano está quase pronto</span></div>' +
       '<h1 class="pnc-title">Qual é a sua <span class="hl">altura</span>?</h1>' +
-      '<p class="pnc-sub">Usamos sua altura para calcular seu IMC e adaptar a amplitude dos movimentos na cadeira.</p>' +
+      '<p class="pnc-sub">Usamos sua altura apenas no seu navegador para calcular seu IMC neste resumo. No app, você escolhe seu ritmo e ativa adaptações para joelho, lombar ou ombro quando precisar.</p>' +
       '<div class="pnc-metric-display"><span class="pnc-metric-num" id="val-h">' + state.heightCm + '</span><span class="pnc-metric-unit">cm</span></div>' +
       '<div class="pnc-stepper-row">' +
       '<button type="button" class="pnc-step-circle" data-dh="-5">-5</button>' +
@@ -1039,7 +1102,14 @@
       b.addEventListener("click", function () { setVal(state.heightCm + parseInt(b.getAttribute("data-dh"), 10)); });
     });
     rangeEl.addEventListener("input", function () { setVal(parseInt(rangeEl.value, 10)); });
-    document.getElementById("btn-next").addEventListener("click", function () { saveState(); goToStep(26); });
+    document.getElementById("btn-next").addEventListener("click", function () {
+      var minSafe = minSafeGoalWeight(state.heightCm);
+      if (state.goalWeightKg != null && state.goalWeightKg < minSafe) {
+        state.goalWeightKg = computeSuggestedGoal(state.weightKg, state.heightCm);
+      }
+      saveState();
+      goToStep(26);
+    });
   }
 
   // TELA 26 — Peso Atual + IMC ao vivo
@@ -1089,9 +1159,7 @@
     });
     rangeEl.addEventListener("input", function () { setVal(parseInt(rangeEl.value, 10)); });
     document.getElementById("btn-next").addEventListener("click", function () {
-      if (state.goalWeightKg >= state.weightKg) {
-        state.goalWeightKg = Math.max(42, state.weightKg - 6);
-      }
+      state.goalWeightKg = computeSuggestedGoal(state.weightKg, state.heightCm);
       saveState();
       goToStep(27);
     });
@@ -1104,7 +1172,7 @@
       '<section class="pnc-step">' +
       '<div style="text-align:center;"><span class="pnc-badge">🎂 Ajuste preciso do perfil</span></div>' +
       '<h1 class="pnc-title">Qual é a sua <span class="hl-sage">idade exata</span>?</h1>' +
-      '<p class="pnc-sub">A resposta hormonal e o ritmo de recuperação mudam a cada década — isso refina sua trilha de 7 minutos.</p>' +
+      '<p class="pnc-sub">Usamos sua idade apenas para refinar o resumo do seu perfil aqui na avaliação. No app, você segue no seu ritmo e ativa adaptações para joelho, lombar ou ombro quando precisar.</p>' +
       '<div class="pnc-metric-display"><span class="pnc-metric-num" id="val-age">' + state.exactAge + '</span><span class="pnc-metric-unit">anos</span></div>' +
       '<div class="pnc-stepper-row">' +
       '<button type="button" class="pnc-step-circle" data-da="-5">-5</button>' +
@@ -1131,14 +1199,19 @@
     document.getElementById("btn-next").addEventListener("click", function () { saveState(); goToStep(28); });
   }
 
-  // TELA 28 — Peso Desejado + % Meta
+  // TELA 28 — Peso Desejado + Limite saudável (IMC >= 18,5) sem selo "META REALISTA" para metas extremas
   function renderStep28GoalWeight() {
-    var min = 40, max = 140;
+    var min = minSafeGoalWeight(state.heightCm);
+    var max = Math.max(140, state.weightKg + 15);
+    if (state.goalWeightKg == null || state.goalWeightKg < min || state.goalWeightKg > max) {
+      state.goalWeightKg = computeSuggestedGoal(state.weightKg, state.heightCm);
+    }
+
     appEl.innerHTML =
       '<section class="pnc-step">' +
-      '<div style="text-align:center;"><span class="pnc-badge pnc-badge-coral">🎯 Sua meta em 8 semanas</span></div>' +
-      '<h1 class="pnc-title">Em qual peso você <span class="hl">quer chegar</span>?</h1>' +
-      '<p class="pnc-sub">Peso atual registrado: <strong>' + state.weightKg + ' kg</strong>. Defina sua meta abaixo:</p>' +
+      '<div style="text-align:center;"><span class="pnc-badge pnc-badge-coral">🎯 Sua meta pessoal de referência</span></div>' +
+      '<h1 class="pnc-title">Qual peso você gostaria de <span class="hl">alcançar no longo prazo</span>?</h1>' +
+      '<p class="pnc-sub">Peso atual registrado: <strong>' + state.weightKg + ' kg</strong> · Limite mínimo saudável (IMC ≥ 18,5): <strong>' + min + ' kg</strong>.</p>' +
       '<div class="pnc-metric-display"><span class="pnc-metric-num" id="val-gw">' + state.goalWeightKg + '</span><span class="pnc-metric-unit">kg</span></div>' +
       '<div class="pnc-stepper-row">' +
       '<button type="button" class="pnc-step-circle" data-dgw="-5">-5</button>' +
@@ -1147,7 +1220,7 @@
       '<button type="button" class="pnc-step-circle" data-dgw="5">+5</button>' +
       "</div>" +
       '<input type="range" class="pnc-range" id="range-gw" min="' + min + '" max="' + max + '" value="' + state.goalWeightKg + '" aria-label="Peso desejado em quilos" />' +
-      '<div class="pnc-range-ends"><span>' + min + ' kg</span><span>' + max + ' kg</span></div>' +
+      '<div class="pnc-range-ends"><span>' + min + ' kg (IMC ≥ 18,5)</span><span>' + max + ' kg</span></div>' +
       '<button type="button" class="pnc-btn pnc-btn-primary" id="btn-next">Confirmar Minha Meta →</button>' +
       '<div id="goal-live-box"></div>' +
       "</section>";
@@ -1159,24 +1232,38 @@
     function updateGoalUI() {
       var diff = state.weightKg - state.goalWeightKg;
       var pct = state.weightKg > 0 ? (diff / state.weightKg) * 100 : 0;
+      var goalBmi = calcBmi(state.goalWeightKg, state.heightCm).toFixed(1).replace(".", ",");
+      var floorNote =
+        state.goalWeightKg === min
+          ? '<p style="margin:6px 0 0;font-size:11.5px;color:var(--sage-dark);font-weight:700;">🛡️ Limite saudável atingido: mantemos o mínimo de ' + min + ' kg (IMC ' + goalBmi + ') para respeitar IMC ≥ 18,5.</p>'
+          : "";
 
       if (diff === 0) {
         goalBox.innerHTML =
-          '<div class="pnc-status-box is-green"><p style="margin:0;font-size:13.5px;font-weight:700;">✨ Foco em firmeza corporal: manter os ' + state.weightKg + ' kg trocando inchaço abdominal por tônus e postura.</p></div>';
+          '<div class="pnc-status-box is-green"><p style="margin:0;font-size:13.5px;font-weight:700;">✨ Foco em firmeza e postura: manter os ' + state.weightKg + ' kg trocando inchaço abdominal por tônus e mobilidade.</p>' + floorNote + "</div>";
       } else if (diff < 0) {
         goalBox.innerHTML =
-          '<div class="pnc-status-box is-yellow"><p style="margin:0;font-size:13.5px;font-weight:700;">💪 Meta de ganho de força (+' + Math.abs(diff) + ' kg): foco em fortalecimento profundo na cadeira.</p></div>';
-      } else if (pct > 16) {
+          '<div class="pnc-status-box is-yellow"><p style="margin:0;font-size:13.5px;font-weight:700;">💪 Meta de fortalecimento (+' + Math.abs(diff) + ' kg): foco em tônus profundo, postura e força na cadeira.</p>' + floorNote + "</div>";
+      } else if (pct <= 6 && diff <= 6) {
         goalBox.innerHTML =
-          '<div class="pnc-status-box is-orange">' +
-          '<p style="margin:0 0 4px;font-size:14px;font-weight:800;">🔥 META DESAFIADORA: eliminar ' + diff + ' kg (' + pct.toFixed(1).replace(".", ",") + '% do peso)</p>' +
-          '<p style="margin:0;font-size:12.5px;color:var(--ink-muted);">Meta inspiradora! Vamos dividi-la em vitórias semanais de 7 minutos para manter sua constância.</p>' +
+          '<div class="pnc-status-box is-green">' +
+          '<p style="margin:0 0 4px;font-size:14px;font-weight:800;">🌿 Meta gradual de referência: -' + diff + ' kg (' + pct.toFixed(1).replace(".", ",") + '% do peso)</p>' +
+          '<p style="margin:0;font-size:12.5px;color:var(--ink-muted);">Foco em desinchaço, mobilidade e firmeza com constância diária de 7 minutos. A mudança na balança varia conforme alimentação e sono.</p>' +
+          floorNote +
+          "</div>";
+      } else if (pct <= 12) {
+        goalBox.innerHTML =
+          '<div class="pnc-status-box is-yellow">' +
+          '<p style="margin:0 0 4px;font-size:14px;font-weight:800;">💛 Meta de médio prazo: -' + diff + ' kg (' + pct.toFixed(1).replace(".", ",") + '% do peso)</p>' +
+          '<p style="margin:0;font-size:12.5px;color:var(--ink-muted);">Mudanças graduais acontecem ao longo das semanas combinando movimento, alimentação e sono — os 21 dias constroem sua base de constância.</p>' +
+          floorNote +
           "</div>";
       } else {
         goalBox.innerHTML =
-          '<div class="pnc-status-box is-green">' +
-          '<p style="margin:0 0 4px;font-size:14px;font-weight:800;">👍 META REALISTA: eliminar ' + diff + ' kg (' + pct.toFixed(1).replace(".", ",") + '% do peso)</p>' +
-          '<p style="margin:0;font-size:12.5px;color:var(--ink-muted);">Consistência diária de 7 minutos aproxima você dessa meta com conforto e segurança articular.</p>' +
+          '<div class="pnc-status-box is-orange">' +
+          '<p style="margin:0 0 4px;font-size:14px;font-weight:800;">🛡️ Meta de longo prazo: -' + diff + ' kg (' + pct.toFixed(1).replace(".", ",") + '% do peso)</p>' +
+          '<p style="margin:0;font-size:12.5px;color:var(--ink-muted);">Reduções maiores acontecem ao longo de meses combinando movimento, alimentação e sono. Nos primeiros 21 dias, o foco é constância, desinchaço, mobilidade e firmeza.</p>' +
+          floorNote +
           "</div>";
       }
     }
@@ -1258,16 +1345,18 @@
   // TELA 33 — Loading 1
   function renderStep33Loading1() {
     var msgs = [
-      "Calculando seu IMC e perfil corporal...",
-      "Analisando sinais de queda hormonal e cortisol alto...",
-      "Selecionando adaptações para suas articulações...",
+      "Calculando seu IMC e perfil corporal no navegador...",
+      hasHormonalSignals()
+        ? "Analisando sinais que podem estar ligados à rotina e ao cortisol..."
+        : "Analisando seus micro-testes de mobilidade na cadeira...",
+      "Preparando recomendações de ritmo e adaptações (joelho, lombar ou ombro)...",
       "Organizando o resumo do seu perfil...",
     ];
     renderCircularLoading(
       "Analisando suas respostas",
       msgs,
       3000,
-      '<div class="pnc-card pnc-card-sand" style="text-align:center;font-size:13px;">🔒 Cruzando idade (<strong>' + state.exactAge + ' anos</strong>), biotipo (<strong>' + esc(state.biotype) + '</strong>) e seus 3 micro-testes na cadeira.</div>',
+      '<div class="pnc-card pnc-card-sand" style="text-align:center;font-size:13px;">🔒 Tudo calculado no seu navegador: idade (<strong>' + state.exactAge + ' anos</strong>), biotipo (<strong>' + esc(state.biotype || "Endomorfo") + '</strong>) e seus 3 micro-testes na cadeira.</div>',
       function () { goToStep(34); }
     );
   }
@@ -1310,17 +1399,23 @@
     }, 40);
   }
 
-  // TELA 34 — Painel de Resultado: "Sinais identificados no seu perfil" (alinhado 100% à VSL, sem claim médico)
+  // TELA 34 — Painel de Resultado: "Sinais identificados no seu perfil" (condicional e educativo)
   function renderStep34ProfileSignals() {
     var bmi = calcBmi(state.weightKg, state.heightCm);
     var info = getBmiInfo(bmi);
-    var pains = (state.painAreas || []).join(", ") || "Nenhuma dor";
-    var habitObj = DATA.eatingHabits.find(function (h) { return h.value === state.eatingHabit; }) || DATA.eatingHabits[1];
+    var noPain = hasNoPainSelected();
+    var pains = noPain ? "Nenhuma restrição articular informada" : (state.painAreas || []).join(", ");
+    var habitObj = DATA.eatingHabits.find(function (h) { return h.value === state.eatingHabit; }) || { short: "Rotina diária" };
     var showHormonal = hasHormonalSignals();
+    var hasJointComplaint = (state.complaints || []).some(function (v) {
+      return v.toLowerCase().indexOf("dor") !== -1;
+    });
 
     var signalHtml = showHormonal
-      ? '<li><span class="pnc-list-ico coral">⚠️</span><span><strong>Sinais identificados:</strong> suas respostas apontam <strong>sinais de queda hormonal</strong> e <strong>sinais de cortisol alto</strong>, ligados às fibras profundas adormecidas.</span></li>'
-      : '<li><span class="pnc-list-ico">🌿</span><span><strong>Sinais identificados:</strong> perfil preventivo ideal para acordar e fortalecer as <strong>fibras profundas</strong> em 7 minutos por dia.</span></li>';
+      ? '<li><span class="pnc-list-ico coral">⚠️</span><span><strong>Sinais identificados:</strong> os sintomas que você marcou <strong>podem estar ligados a sinais de queda hormonal e cortisol alto</strong>, frequentemente associados às fibras profundas adormecidas.</span></li>'
+      : hasJointComplaint
+      ? '<li><span class="pnc-list-ico">🛡️</span><span><strong>Sinais identificados:</strong> seu foco principal é mobilidade, conforto articular e fortalecimento suave das <strong>fibras profundas</strong> sem impacto.</span></li>'
+      : '<li><span class="pnc-list-ico">🌿</span><span><strong>Sinais identificados:</strong> perfil ideal para acordar e fortalecer as <strong>fibras profundas</strong> com conforto e constância em 7 minutos por dia.</span></li>';
 
     appEl.innerHTML =
       '<section class="pnc-step">' +
@@ -1352,10 +1447,10 @@
       '<div class="pnc-card" style="margin-bottom:10px;">' +
       '<ul class="pnc-list">' +
       signalHtml +
-      '<li><span class="pnc-list-ico">🧬</span><span><strong>Biotipo:</strong> ' + esc(state.biotype) + " · Alimentação: " + esc(habitObj.short) + "</span></li>" +
+      '<li><span class="pnc-list-ico">🧬</span><span><strong>Biotipo:</strong> ' + esc(state.biotype || "Endomorfo") + " · Alimentação: " + esc(habitObj.short) + "</span></li>" +
       '<li><span class="pnc-list-ico">🛡️</span><span><strong>Áreas para proteger:</strong> ' + esc(pains) + "</span></li>" +
-      '<li><span class="pnc-list-ico">⚡</span><span><strong>Energia / Hidratação:</strong> ' + esc(state.energyLabel) + " · " + esc(state.waterLabel) + "</span></li>" +
-      '<li><span class="pnc-list-ico">⏱️</span><span><strong>Ritmo recomendado:</strong> 7 minutos por dia, começando no Dia 1</span></li>' +
+      '<li><span class="pnc-list-ico">⚡</span><span><strong>Energia / Hidratação:</strong> ' + esc(state.energyLabel || "Oscilante") + " · " + esc(state.waterLabel || "Moderada") + "</span></li>" +
+      '<li><span class="pnc-list-ico">📱</span><span><strong>Como funciona no app:</strong> você escolhe seu ritmo e ativa com 1 toque as adaptações para joelho, lombar ou ombro sempre que precisar.</span></li>' +
       "</ul></div>" +
       '<p style="margin:0 0 14px;text-align:center;font-size:11px;color:var(--ink-soft);">Este teste é educativo e não substitui avaliação médica.</p>' +
 
@@ -1389,17 +1484,22 @@
 
   // TELA 36 — Loading 2
   function renderStep36Loading2() {
+    var noPain = hasNoPainSelected();
+    var painMsg = noPain
+      ? "Preparando protocolo completo sem restrições articulares..."
+      : "Separando recomendações de adaptação para " + (state.painAreas || []).join(", ") + "...";
+
     var msgs = [
-      "Selecionando suas 21 aulas de 7 minutos na cadeira...",
-      "Ativando versões adaptadas para " + ((state.painAreas || ["articulações"])[0]) + "...",
-      "Ajustando foco em " + ((state.bodyRegions || ["Barriga e Pochete"])[0]) + "...",
-      "Finalizando sua projeção de 8 semanas...",
+      "Organizando seus treinos ilustrados com voz guiada de 7 minutos...",
+      painMsg,
+      "Reunindo foco educativo em " + ((state.bodyRegions && state.bodyRegions[0]) || "Fibras Profundas e Postura") + "...",
+      "Finalizando sua projeção de constância em 8 semanas...",
     ];
 
     var slides = [
       { tag: "SEMANA 1", title: "Despertar sem impacto", desc: "7 minutos de respiração e ativações sentadas para soltar a rigidez." },
       { tag: "SEMANA 2", title: "Cintura mais leve", desc: "Ativação progressiva das fibras profundas — mais firmeza e postura." },
-      { tag: "SEMANA 3 (21 DIAS)", title: "Hábito consolidado", desc: "Corpo respondendo melhor, mais disposição e evolução registrada no gráfico." },
+      { tag: "SEMANA 3 (21 DIAS)", title: "Hábito consolidado", desc: "Corpo respondendo melhor, mais disposição e evolução salva no registro de progresso." },
     ];
 
     var carouselHtml =
@@ -1428,23 +1528,21 @@
     }, 1100);
   }
 
-  // TELA 37 — Gráfico SVG de Projeção em 8 Semanas
+  // TELA 37 — Projeção Realista em 8 Semanas (constância, desinchaço, mobilidade e firmeza — sem promessa literal de kg/8 sem)
   function renderStep37WeightProjection() {
     var cw = Number(state.weightKg) || 72;
-    var gw = Number(state.goalWeightKg) || Math.max(45, cw - 6);
-    var sameOrGain = gw >= cw;
-    var startPlot = cw;
-    var endPlot = sameOrGain ? Math.max(45, cw - 3) : gw;
-    var delta = startPlot - endPlot;
-    var ptsVal = [startPlot, startPlot - delta * 0.42, startPlot - delta * 0.78, endPlot];
+    var minSafe = minSafeGoalWeight(state.heightCm);
+    var gw =
+      state.goalWeightKg != null
+        ? Math.max(minSafe, Number(state.goalWeightKg))
+        : computeSuggestedGoal(cw, state.heightCm);
 
-    var W = 340, H = 225, padL = 34, padR = 54, padT = 54, padB = 34;
+    var W = 340, H = 225, padL = 34, padR = 30, padT = 48, padB = 34;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
-    var xs = [0, 0.36, 0.7, 1].map(function (f) { return padL + f * plotW; });
-    var maxY = startPlot + 1.5;
-    var minY = endPlot - 1.5;
-    var ys = ptsVal.map(function (v) { return padT + ((maxY - v) / (maxY - minY)) * plotH; });
+    var xs = [0, 0.34, 0.68, 1].map(function (f) { return padL + f * plotW; });
+    var scores = [20, 52, 78, 94];
+    var ys = scores.map(function (v) { return padT + ((100 - v) / 100) * plotH; });
 
     var dPath = "M " + xs[0].toFixed(1) + " " + ys[0].toFixed(1);
     for (var i = 0; i < xs.length - 1; i++) {
@@ -1457,39 +1555,50 @@
     var baseLine = (padT + plotH).toFixed(1);
     var areaPath = dPath + " L " + xs[3].toFixed(1) + " " + baseLine + " L " + xs[0].toFixed(1) + " " + baseLine + " Z";
 
-    var headline = sameOrGain
-      ? 'Em <span class="hl">8 semanas</span>, seu corpo mais firme, postura alta e mais disposição'
-      : 'Estimativa para chegar perto de <span class="hl">' + gw + ' kg</span> em <span class="hl-sage">8 semanas</span> com 7 min/dia';
+    var refNote =
+      gw < cw
+        ? '<div class="pnc-card pnc-card-sand" style="margin-bottom:14px;padding:12px 14px;font-size:12.5px;line-height:1.45;color:var(--ink);">🎯 <strong>Sua meta pessoal de referência (' + gw + ' kg):</strong> mudanças na balança acontecem no seu ritmo e dependem também de alimentação e sono. Nas próximas 8 semanas, os 7 min/dia constroem <strong>constância, desinchaço, mobilidade e firmeza profunda</strong>.</div>'
+        : "";
 
     appEl.innerHTML =
       '<section class="pnc-step">' +
-      '<div style="text-align:center;"><span class="pnc-badge">📉 Projeção estimada</span></div>' +
-      '<h1 class="pnc-title">' + headline + "</h1>" +
-      '<p class="pnc-sub">Evolução gradual desenhada para o seu biotipo <strong>' + esc(state.biotype) + '</strong> — começando pelos 21 dias.</p>' +
-      '<div class="pnc-card" style="padding:12px;margin-bottom:16px;">' +
-      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de projeção em 8 semanas">' +
+      '<div style="text-align:center;"><span class="pnc-badge">📈 Evolução estimada</span></div>' +
+      '<h1 class="pnc-title">Sua jornada em <span class="hl">8 semanas</span>: constância, desinchaço e <span class="hl-sage">firmeza</span></h1>' +
+      '<p class="pnc-sub">Evolução gradual de mobilidade, postura e tônus profundo para o seu biotipo <strong>' + esc(state.biotype || "Endomorfo") + '</strong> — começando pelos 21 dias.</p>' +
+      '<div class="pnc-card" style="padding:12px;margin-bottom:14px;">' +
+      '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Curva ilustrativa de evolução em constância, mobilidade e firmeza em 8 semanas">' +
       '<defs><linearGradient id="pncAreaGrad" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0%" stop-color="#D96B52" stop-opacity="0.38"/>' +
-      '<stop offset="100%" stop-color="#2F5D50" stop-opacity="0.12"/>' +
+      '<stop offset="0%" stop-color="#D96B52" stop-opacity="0.24"/>' +
+      '<stop offset="100%" stop-color="#2F5D50" stop-opacity="0.22"/>' +
       "</linearGradient></defs>" +
       '<line x1="' + padL + '" y1="' + baseLine + '" x2="' + (W - 20) + '" y2="' + baseLine + '" stroke="#E2D5C7" stroke-width="1.5"/>' +
-      '<line x1="' + padL + '" y1="' + ys[3].toFixed(1) + '" x2="' + (W - 20) + '" y2="' + ys[3].toFixed(1) + '" stroke="#2F5D50" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.45"/>' +
+      '<line x1="' + padL + '" y1="' + ys[3].toFixed(1) + '" x2="' + (W - 20) + '" y2="' + ys[3].toFixed(1) + '" stroke="#2F5D50" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.4"/>' +
       '<path d="' + areaPath + '" fill="url(#pncAreaGrad)"/>' +
-      '<path class="pnc-curve-path" d="' + dPath + '" fill="none" stroke="#D96B52" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path class="pnc-curve-path" d="' + dPath + '" fill="none" stroke="#2F5D50" stroke-width="3.5" stroke-linecap="round"/>' +
       '<circle cx="' + xs[0].toFixed(1) + '" cy="' + ys[0].toFixed(1) + '" r="6" fill="#D96B52" stroke="#FFFFFF" stroke-width="2.5"/>' +
-      '<rect x="' + (xs[0] - 8).toFixed(1) + '" y="' + (ys[0] - 32).toFixed(1) + '" width="76" height="22" rx="6" fill="#D96B52"/>' +
-      '<text x="' + (xs[0] + 30).toFixed(1) + '" y="' + (ys[0] - 17).toFixed(1) + '" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">Hoje ' + cw + ' kg</text>' +
-      '<circle cx="' + xs[3].toFixed(1) + '" cy="' + ys[3].toFixed(1) + '" r="6.5" fill="#2F5D50" stroke="#FFFFFF" stroke-width="2.5"/>' +
-      '<rect x="' + (xs[3] - 62).toFixed(1) + '" y="' + (ys[3] - 42).toFixed(1) + '" width="112" height="32" rx="7" fill="#2F5D50"/>' +
-      '<text x="' + (xs[3] - 6).toFixed(1) + '" y="' + (ys[3] - 29).toFixed(1) + '" text-anchor="middle" fill="#EFE7DE" font-size="8.5" font-weight="700">Você em 8 semanas</text>' +
-      '<text x="' + (xs[3] - 6).toFixed(1) + '" y="' + (ys[3] - 16).toFixed(1) + '" text-anchor="middle" fill="#FFE08A" font-size="11.5" font-weight="800">' + (sameOrGain ? "Corpo Firme" : gw + " kg") + "</text>" +
+      '<rect x="' + (xs[0] - 8).toFixed(1) + '" y="' + (ys[0] - 32).toFixed(1) + '" width="82" height="22" rx="6" fill="#D96B52"/>' +
+      '<text x="' + (xs[0] + 33).toFixed(1) + '" y="' + (ys[0] - 17).toFixed(1) + '" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">Dia 1 · Início</text>' +
+      '<circle cx="' + xs[1].toFixed(1) + '" cy="' + ys[1].toFixed(1) + '" r="5" fill="#C97A18" stroke="#FFFFFF" stroke-width="2"/>' +
+      '<text x="' + xs[1].toFixed(1) + '" y="' + (ys[1] - 12).toFixed(1) + '" text-anchor="middle" fill="#8A510B" font-size="9.5" font-weight="800">Dia 21 · Hábito</text>' +
+      '<circle cx="' + xs[2].toFixed(1) + '" cy="' + ys[2].toFixed(1) + '" r="5" fill="#2F5D50" stroke="#FFFFFF" stroke-width="2"/>' +
+      '<text x="' + xs[2].toFixed(1) + '" y="' + (ys[2] - 12).toFixed(1) + '" text-anchor="middle" fill="#2F5D50" font-size="9.5" font-weight="800">Mais firmeza</text>' +
+      '<circle cx="' + xs[3].toFixed(1) + '" cy="' + ys[3].toFixed(1) + '" r="6.5" fill="#1B874B" stroke="#FFFFFF" stroke-width="2.5"/>' +
+      '<rect x="' + (xs[3] - 116).toFixed(1) + '" y="' + (ys[3] - 42).toFixed(1) + '" width="124" height="32" rx="7" fill="#2F5D50"/>' +
+      '<text x="' + (xs[3] - 54).toFixed(1) + '" y="' + (ys[3] - 29).toFixed(1) + '" text-anchor="middle" fill="#EFE7DE" font-size="8.5" font-weight="700">Em 8 semanas</text>' +
+      '<text x="' + (xs[3] - 54).toFixed(1) + '" y="' + (ys[3] - 16).toFixed(1) + '" text-anchor="middle" fill="#FFE08A" font-size="10.5" font-weight="800">Leveza + Firmeza</text>' +
       '<text x="' + xs[0].toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#7B8794" font-size="11" font-weight="700">Sem 1</text>' +
       '<text x="' + xs[1].toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#7B8794" font-size="11" font-weight="700">Sem 3</text>' +
       '<text x="' + xs[2].toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#7B8794" font-size="11" font-weight="700">Sem 6</text>' +
       '<text x="' + xs[3].toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#2F5D50" font-size="11" font-weight="800">Sem 8</text>' +
       "</svg>" +
-      '<p style="margin:6px 0 0;text-align:center;font-size:11px;color:var(--ink-soft);">Estimativa ilustrativa. A mudança na balança varia de mulher para mulher e depende também da alimentação e do sono.</p>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;">' +
+      '<div style="background:var(--sand);border-radius:10px;padding:8px 6px;text-align:center;"><div style="font-size:11px;font-weight:800;color:var(--sage-dark);">🍃 Desinchaço</div><div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px;">Menos retenção e cintura mais leve</div></div>' +
+      '<div style="background:var(--sand);border-radius:10px;padding:8px 6px;text-align:center;"><div style="font-size:11px;font-weight:800;color:var(--sage-dark);">🪷 Mobilidade</div><div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px;">Menos rigidez e postura alinhada</div></div>' +
+      '<div style="background:var(--sand);border-radius:10px;padding:8px 6px;text-align:center;"><div style="font-size:11px;font-weight:800;color:var(--sage-dark);">✨ Firmeza</div><div style="font-size:10.5px;color:var(--ink-muted);margin-top:2px;">Fibras profundas ativas no dia a dia</div></div>' +
       "</div>" +
+      '<p style="margin:8px 0 0;text-align:center;font-size:11px;color:var(--ink-soft);">Projeção ilustrativa de constância e bem-estar. Resultados variam de mulher para mulher e dependem também da alimentação e do sono.</p>' +
+      "</div>" +
+      refNote +
       '<button type="button" class="pnc-btn pnc-btn-primary" id="btn-next">Ver Como Funciona o Aplicativo →</button>' +
       "</section>";
 
@@ -1540,18 +1649,16 @@
       renderAppPreviewHtml([0, 1, 2]) +
       '<div class="pnc-card pnc-card-sand" style="margin-bottom:16px;">' +
       '<ul class="pnc-list">' +
-      '<li><span class="pnc-list-ico">⏱️</span><span>21 treinos de 7 minutos com <strong>movimentos ilustrados, cronômetro de 07:00 e voz guiada</strong></span></li>' +
+      '<li><span class="pnc-list-ico">⏱️</span><span><strong>21 dias principais + 9 sessões extras</strong> (30 treinos de 7 min no app) com movimentos ilustrados, cronômetro de 07:00 e voz guiada</span></li>' +
       '<li><span class="pnc-list-ico">🛡️</span><span>Seletor de adaptação se o joelho, a lombar ou o ombro reclamar</span></li>' +
-      '<li><span class="pnc-list-ico">📈</span><span>Progresso salvo dia a dia + suporte humano por e-mail</span></li>' +
+      '<li><span class="pnc-list-ico">📈</span><span>Registro de progresso dia a dia + suporte humano por e-mail</span></li>' +
       "</ul></div>" +
       '<button type="button" class="pnc-btn pnc-btn-cta" id="btn-next">VER MEU PLANO PRONTO →</button>' +
       "</section>";
 
     document.getElementById("btn-next").addEventListener("click", function () {
       TRACK.track("QuizComplete", {
-        biotype: state.biotype,
-        goal: state.goal,
-        age_range: state.ageRange,
+        t1_variant: document.documentElement.getAttribute("data-t1") || "a",
       });
       goToStep(39);
     });
@@ -1636,22 +1743,25 @@
   }
 
   function renderOfferSectionHtml() {
-    var pr = CFG.pricing || { anchorPrice: 297, frontPrice: 37.9, guaranteeDays: 30 };
-    var savings = pr.anchorPrice - pr.frontPrice;
-    var pctOff = Math.round((savings / pr.anchorPrice) * 100);
+    var pr = CFG.pricing || { studioMonthlyAnchor: 400, studioYearlyAnchor: 4800, frontPrice: 37.9, guaranteeDays: 30 };
 
-    var mainComplaint = (state.complaints && state.complaints[0]) || "Barriga inchada e flacidez na cintura";
-    var chosenRegions = (state.bodyRegions && state.bodyRegions.length) ? state.bodyRegions.join(", ") : "Barriga e Pochete";
-    var painsArr = state.painAreas || [];
-    var hasNoPain = !painsArr.length || (painsArr.length === 1 && painsArr[0].toLowerCase().indexOf("nenhuma") !== -1);
+    var mainComplaint = (state.complaints && state.complaints[0]) || "Mobilidade, firmeza e bem-estar";
+    var chosenRegions = (state.bodyRegions && state.bodyRegions.length) ? state.bodyRegions.join(", ") : "Barriga, Postura e Firmeza";
+    var hasNoPain = hasNoPainSelected();
     var painCardText = hasNoPain
-      ? "Nenhuma → comece pela versão completa"
-      : painsArr.join(", ") + " → comece pela versão adaptada";
+      ? "Protocolo completo sem restrições articulares"
+      : (state.painAreas || []).join(", ") + " → ative a versão adaptada no app";
 
     var showHormonal = hasHormonalSignals();
     var profileClosing = showHormonal
-      ? "Suas respostas mostram sinais de queda hormonal e de cortisol alto. Seu plano começa por acordar as fibras profundas, no seu ritmo."
-      : "Seu plano começa por acordar e fortalecer as fibras profundas, em 7 minutos por dia, no seu ritmo.";
+      ? "Os sinais que você marcou podem estar ligados à queda hormonal e ao cortisol alto. No app, você começa no Dia 1 acordando as fibras profundas, escolhendo seu ritmo e ativando adaptações para joelho, lombar ou ombro se precisar."
+      : "No app, você começa no Dia 1 despertando e fortalecendo as fibras profundas em 7 minutos por dia, escolhendo seu ritmo e ativando adaptações para joelho, lombar ou ombro sempre que precisar.";
+
+    var minSafe = minSafeGoalWeight(state.heightCm);
+    var safeGoal =
+      state.goalWeightKg != null
+        ? Math.max(minSafe, Number(state.goalWeightKg))
+        : computeSuggestedGoal(state.weightKg, state.heightCm);
 
     var testimonials = (CFG.testimonials || []).filter(function (t) { return t && t.quote && t.name; });
     var insideScreens = (CFG.insideAppScreens || []).filter(function (s) { return s && s.src; });
@@ -1700,11 +1810,11 @@
     return (
       '<div class="pnc-step" id="pnc-offer-unlocked">' +
 
-      // 3.1 Banner de liberação (ZERO cronômetro falso, ZERO vagas falsas)
+      // 3.1 Banner de liberação (ZERO âncora fictícia, ZERO cronômetro falso, ZERO vagas falsas)
       '<div class="pnc-offer-banner">' +
       '<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#FFE08A;">✅ Seu plano está liberado</div>' +
-      '<div style="font-family:var(--font-serif);font-size:22px;font-weight:700;margin-top:4px;">' + pctOff + '% OFF nesta página</div>' +
-      '<div style="font-size:12.5px;opacity:0.9;margin-top:4px;">De ' + formatBRL(pr.anchorPrice) + " por <strong>" + formatBRL(pr.frontPrice) + "</strong>. Pagamento único, 1 ano de acesso.</div>" +
+      '<div style="font-family:var(--font-serif);font-size:21px;font-weight:700;margin-top:4px;">Condição especial de lançamento</div>' +
+      '<div style="font-size:12.5px;opacity:0.94;margin-top:4px;">1 ano de acesso completo por <strong>' + formatBRL(pr.frontPrice) + "</strong> (menos de R$ 0,11 por dia). Pagamento único.</div>" +
       "</div>" +
 
       // 3.2 CTA 1 · Topo
@@ -1715,22 +1825,22 @@
       "</div>" +
       '<div class="pnc-price-box">' +
       '<span class="pnc-price-tag-left">🏆 1 ano de acesso</span>' +
-      '<span class="pnc-price-tag-right">-' + pctOff + "% OFF</span>" +
-      '<div class="pnc-price-old">De ' + formatBRL(pr.anchorPrice) + "</div>" +
+      '<span class="pnc-price-tag-right">✨ Lançamento</span>' +
+      '<div style="font-size:12px;font-weight:700;color:#EFE7DE;opacity:0.92;margin-bottom:4px;">Estúdio de Pilates: R$ 400/mês (R$ 4.800/ano)</div>' +
       '<div class="pnc-price-main">' + formatBRL(pr.frontPrice) + "</div>" +
-      '<div style="font-size:12.5px;font-weight:700;color:#FAF7F4;">Pagamento único · 1 ano de acesso · Você economiza ' + formatBRL(savings) + "</div>" +
-      '<div class="pnc-pix-pill">⚡ Pix Copia e Cola ou cartão · liberação imediata</div>' +
+      '<div style="font-size:12.5px;font-weight:700;color:#FAF7F4;line-height:1.4;">Condição especial de lançamento · 1 ano de acesso completo por ' + formatBRL(pr.frontPrice) + " (menos de R$ 0,11 por dia)</div>" +
+      '<div class="pnc-pix-pill">⚡ Pagamento único no Pix ou cartão · liberação imediata</div>' +
       "</div>" +
       '<button type="button" class="pnc-btn pnc-btn-cta" data-checkout-pos="top">QUERO COMEÇAR MEU DIA 1 AGORA →</button>' +
       '<p style="margin:10px 0 0;text-align:center;font-size:11.5px;color:var(--ink-muted);font-weight:600;">🔒 Pix ou cartão pela Cakto · Acesso imediato no e-mail da compra · 30 dias de garantia</p>' +
       "</div>" +
 
-      // ANTES E DEPOIS UNIFICADO 50/50 (1 ÚNICO CARD CRIATIVO com foto real WebP)
+      // ANTES E DEPOIS UNIFICADO 50/50 (1 ÚNICO CARD CRIATIVO com foto real WebP, sem selo "21 Dias")
       '<section class="pnc-ba-card" aria-label="Comparativo Antes e Depois">' +
       '<div class="pnc-ba-media">' +
       '<img src="./assets/photos/before-after-50-50.webp" alt="Comparativo ilustrativo antes e depois na mesma cadeira" width="960" height="540" loading="eager" decoding="async" />' +
       '<span class="pnc-ba-badge is-before">Antes</span>' +
-      '<span class="pnc-ba-badge is-after"><span class="pnc-dot pnc-dot-green"></span>Depois · 21 Dias</span>' +
+      '<span class="pnc-ba-badge is-after"><span class="pnc-dot pnc-dot-green"></span>Depois · Com constância</span>' +
       '<span class="pnc-ba-divider-knob" aria-hidden="true">‹ ›</span>' +
       "</div>" +
       '<div class="pnc-ba-rows">' +
@@ -1745,7 +1855,7 @@
       '<section style="margin-bottom:20px;">' +
       '<h2 class="pnc-title" style="font-size:21px;margin-bottom:10px;">O que as suas <span class="hl-sage">respostas mostraram</span></h2>' +
       '<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">' +
-      '<div class="pnc-card" style="padding:12px;"><div style="font-size:11px;font-weight:800;color:var(--sage);text-transform:uppercase;">Seu momento</div><div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.4;"><strong>' + state.exactAge + ' anos</strong> · ' + state.weightKg + ' kg hoje · quer chegar a <strong>' + state.goalWeightKg + ' kg</strong></div></div>' +
+      '<div class="pnc-card" style="padding:12px;"><div style="font-size:11px;font-weight:800;color:var(--sage);text-transform:uppercase;">Seu momento</div><div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.4;"><strong>' + state.exactAge + ' anos</strong> · ' + state.weightKg + ' kg hoje · referência: <strong>' + safeGoal + ' kg</strong></div></div>' +
       '<div class="pnc-card" style="padding:12px;"><div style="font-size:11px;font-weight:800;color:var(--coral-dark);text-transform:uppercase;">O que mais incomoda</div><div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.4;">' + esc(mainComplaint) + "</div></div>" +
       '<div class="pnc-card" style="padding:12px;"><div style="font-size:11px;font-weight:800;color:var(--sage);text-transform:uppercase;">Onde quer ver mudança</div><div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.4;">' + esc(chosenRegions) + "</div></div>" +
       '<div class="pnc-card" style="padding:12px;"><div style="font-size:11px;font-weight:800;color:var(--sage);text-transform:uppercase;">Área para proteger</div><div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.4;">' + esc(painCardText) + "</div></div>" +
@@ -1773,7 +1883,7 @@
         : "") +
       '<div class="pnc-card pnc-card-sage" style="margin-bottom:14px;">' +
       '<ul class="pnc-list">' +
-      '<li><span class="pnc-list-ico">✓</span><span><strong>App Pilates na Cadeira 21D, 1 ano de acesso:</strong> 21 treinos de 7 minutos com movimentos ilustrados, cronômetro de 07:00 e voz guiada.</span></li>' +
+      '<li><span class="pnc-list-ico">✓</span><span><strong>App Pilates na Cadeira 21D, 1 ano de acesso:</strong> 21 dias principais + 9 sessões extras (30 treinos de 7 min no app), com movimentos ilustrados, cronômetro de 07:00 e voz guiada.</span></li>' +
       '<li><span class="pnc-list-ico">✓</span><span><strong>Movimentos adaptados:</strong> versões para quem sente o joelho, a lombar ou o ombro.</span></li>' +
       '<li><span class="pnc-list-ico">✓</span><span><strong>Registro de progresso:</strong> você vê cada dia concluído e não perde o fio.</span></li>' +
       '<li><span class="pnc-list-ico">✓</span><span><strong>Suporte por e-mail:</strong> travou em alguma coisa? É só responder ou escrever para o nosso suporte.</span></li>' +
@@ -1802,7 +1912,7 @@
       "<tbody>" +
       '<tr><td>Preço</td><td>R$ 400/mês</td><td>R$ 37,90 uma vez</td></tr>' +
       '<tr><td>Em 1 ano</td><td>R$ 4.800</td><td>R$ 37,90</td></tr>' +
-      '<tr><td>Tempo/dia</td><td>Aula + trânsito</td><td>7 minutos</td></tr>' +
+      '<tr><td>Tempo/dia</td><td>Sessão + trânsito</td><td>7 minutos</td></tr>' +
       '<tr><td>Onde</td><td>Hora marcada</td><td>Na sua sala</td></tr>' +
       "</tbody></table>" +
       '<p style="margin:0 0 14px;text-align:center;font-size:11px;color:var(--ink-soft);">Comparação com mensalidade de R$ 400. O valor varia por cidade e estúdio.</p>' +
@@ -1842,9 +1952,9 @@
       '<h2 class="pnc-title" style="font-size:21px;margin-bottom:6px;">Daqui a 21 dias, você vai querer <span class="hl-sage">ter começado hoje</span></h2>' +
       '<p class="pnc-sub" style="margin-bottom:12px;">São 7 minutos. A cadeira você já tem. O risco fica com a gente por 30 dias.</p>' +
       '<div style="margin-bottom:14px;padding:12px;border-radius:14px;background:var(--sand);font-size:15px;font-weight:800;color:var(--ink);">' +
-      '<span style="text-decoration:line-through;color:var(--ink-soft);margin-right:6px;">' + formatBRL(pr.anchorPrice) + '</span>' +
-      '<span style="color:var(--sage);font-size:20px;">' + formatBRL(pr.frontPrice) + '</span>' +
-      '<div style="font-size:12px;color:var(--ink-muted);font-weight:600;margin-top:2px;">pagamento único · 1 ano de acesso</div>' +
+      '<div style="font-size:11.5px;font-weight:800;color:var(--coral-dark);text-transform:uppercase;letter-spacing:0.04em;">Condição especial de lançamento</div>' +
+      '<span style="color:var(--sage);font-size:22px;">' + formatBRL(pr.frontPrice) + '</span>' +
+      '<div style="font-size:12px;color:var(--ink-muted);font-weight:600;margin-top:2px;">1 ano de acesso completo (menos de R$ 0,11 por dia) · pagamento único</div>' +
       "</div>" +
       '<button type="button" class="pnc-btn pnc-btn-cta" data-checkout-pos="bottom">QUERO COMEÇAR MEU DIA 1 AGORA →</button>' +
       '<p style="margin:12px 0 0;font-size:11px;line-height:1.5;color:var(--ink-soft);">Conteúdo educativo de atividade física e bem-estar. Não substitui consulta, diagnóstico ou tratamento médico. Não interrompa medicamentos sem orientação. Os resultados variam de pessoa para pessoa.</p>' +
@@ -1902,7 +2012,7 @@
 
     appEl.innerHTML =
       '<section class="pnc-step">' +
-      '<div style="text-align:center;"><span class="pnc-badge pnc-badge-coral"><span class="pnc-dot"></span>Teste concluído · ' + esc(state.ageRange) + "</span></div>" +
+      '<div style="text-align:center;"><span class="pnc-badge pnc-badge-coral"><span class="pnc-dot"></span>Avaliação concluída' + (state.ageRange ? " · " + esc(state.ageRange) : "") + "</span></div>" +
       '<h1 class="pnc-title" style="margin-bottom:6px;">Seu plano de <span class="hl-sage">Pilates na Cadeira 21D</span> está pronto ✅</h1>' +
       '<p class="pnc-sub" style="margin-bottom:14px;">Assista a este vídeo rápido para entender como acordar suas <strong>fibras profundas</strong> em 7 minutos por dia:</p>' +
       '<div class="pnc-vsl-shell" id="pnc-vsl-shell">' +
@@ -2058,7 +2168,6 @@
     state.exactAge = defaultAgeForRange(ageVal);
     saveState();
     TRACK.track("QuizStart", {
-      age_range: ageVal,
       t1_variant: document.documentElement.getAttribute("data-t1") || "a",
     });
     goToStep(2);
@@ -2067,26 +2176,46 @@
   window.__pncHandleFirstAge = handleFirstAge;
 
   backBtn.addEventListener("click", function () {
-    if (currentStep > 1) {
-      goToStep(currentStep - 1);
+    if (currentStep > 1 && currentStep < 39) {
+      var target = currentStep === 34 ? 32 : currentStep === 37 ? 35 : currentStep - 1;
+      if (window.history.state && Number(window.history.state.pncDepth) > 0) {
+        window.history.back();
+      } else {
+        goToStep(target, { replaceHistory: true });
+      }
     }
   });
 
   (function boot() {
     var qs = new URLSearchParams(window.location.search);
-    var requestedStep = parseInt(qs.get("step") || "1", 10);
+    var hasExplicitStep = qs.has("step");
+    var requestedStep = parseInt(qs.get("step") || "0", 10);
 
     if (window.__pncFirstAge) {
       var chosen = window.__pncFirstAge;
       delete window.__pncFirstAge;
+      try {
+        window.history.replaceState({ pncStep: 1, pncDepth: 0 }, "", window.location.href);
+      } catch (_) {}
       handleFirstAge(chosen);
       return;
     }
 
-    if (requestedStep >= 2 && requestedStep <= DATA.totalSteps) {
-      goToStep(requestedStep);
+    var savedStep = 1;
+    try {
+      var rawStep = parseInt(sessionStorage.getItem(STEP_KEY) || "1", 10);
+      if (rawStep >= 2 && rawStep <= DATA.totalSteps) savedStep = rawStep;
+    } catch (_) {}
+
+    if (hasExplicitStep && requestedStep >= 2 && requestedStep <= DATA.totalSteps) {
+      goToStep(requestedStep, { replaceHistory: true });
+    } else if (!hasExplicitStep && savedStep >= 2 && savedStep <= DATA.totalSteps) {
+      goToStep(savedStep, { replaceHistory: true });
     } else {
       currentStep = 1;
+      try {
+        window.history.replaceState({ pncStep: 1, pncDepth: 0 }, "", window.location.href);
+      } catch (_) {}
       updateChrome();
       TRACK.track("QuizStep", {
         step: 1,

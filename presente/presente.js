@@ -217,7 +217,7 @@
 
       '<p style="margin:0 0 10px;text-align:left;font-size:13.5px;font-weight:800;color:var(--sage-dark);">É o mesmo plano, sem nada a menos:</p>' +
       '<ul class="pnc-list" style="text-align:left;margin-bottom:18px;">' +
-      '<li><span class="pnc-list-ico">✓</span><span>App Pilates na Cadeira 21D: movimentos ilustrados, cronômetro 07:00 e voz guiada</span></li>' +
+      '<li><span class="pnc-list-ico">✓</span><span>App Pilates na Cadeira 21D: 21 dias principais + 9 sessões extras (30 treinos de 7 min), movimentos ilustrados, cronômetro 07:00 e voz guiada</span></li>' +
       '<li><span class="pnc-list-ico">✓</span><span>Movimentos adaptados para joelho, lombar e ombro</span></li>' +
       '<li><span class="pnc-list-ico">✓</span><span>Guia de Chás &amp; Receitas Anti-Inchaço</span></li>' +
       '<li><span class="pnc-list-ico">✓</span><span>Ritual do Sono Hormonal &amp; Anti-Cortisol</span></li>' +

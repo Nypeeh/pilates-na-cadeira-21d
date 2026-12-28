@@ -78,7 +78,7 @@ window.PNC_DATA = {
     {
       value: "Nunca pratiquei, mas tenho vontade",
       icon: "🌱",
-      desc: "Quero começar do zero com aulas guiadas passo a passo",
+      desc: "Quero começar do zero com treinos ilustrados com voz guiada",
     },
     {
       value: "Já fiz Pilates em estúdio, mas parei",
@@ -110,11 +110,11 @@ window.PNC_DATA = {
     },
   ],
 
-  // Alinhado aos 5 sintomas citados na VSL (calorão, irritabilidade, flacidez, cansaço, dores)
+  // Sinais hormonais/cortisol marcados exclusivamente nos 4 sintomas compatíveis (barriga estufada, irritabilidade/estresse, calorão, sono)
   complaints: [
     { value: "Barriga inchada e flacidez na cintura", icon: "🌀", hormonalSignal: true },
-    { value: "Dores no corpo, joelhos ou lombar", icon: "🦴", hormonalSignal: true },
-    { value: "Cansaço constante e falta de disposição", icon: "🔋", hormonalSignal: true },
+    { value: "Dores no corpo, joelhos ou lombar", icon: "🦴", hormonalSignal: false },
+    { value: "Cansaço constante e falta de disposição", icon: "🔋", hormonalSignal: false },
     { value: "Irritabilidade, estresse e mente acelerada", icon: "🧠", hormonalSignal: true },
     { value: "Calorão ou ondas de calor", icon: "🌡️", hormonalSignal: true },
     { value: "Sono leve ou acordar cansada", icon: "🌙", hormonalSignal: true },
@@ -179,7 +179,6 @@ window.PNC_DATA = {
     { value: "Lombar", icon: "🔻" },
     { value: "Ombros e Costas", icon: "🪽" },
     { value: "Pescoço / Cervical", icon: "🧘‍♀️" },
-    { value: "Quadril ou Pernas", icon: "✨" },
     { value: "Nenhuma dor", icon: "✅", exclusive: true },
   ],
 
@@ -187,7 +186,7 @@ window.PNC_DATA = {
     { value: "Bem suave e acolhedor", label: "Suave e Progressivo", icon: "🌿", desc: "Começar devagar, respeitando meu fôlego atual" },
     { value: "Ritmo moderado", label: "Moderado Equilibrado", icon: "⚖️", desc: "Desafiador na medida certa sem me deixar exausta" },
     { value: "Mais ativo", label: "Ativo e Focado", icon: "🔥", desc: "Quero sentir as fibras profundas trabalhando desde o Dia 1" },
-    { value: "Prefiro que o app ajuste", label: "Calibrado pelo App 21D", icon: "🎯", desc: "Progressão automática com base no meu perfil" },
+    { value: "Seguir a trilha guiada do Dia 1 ao 21", label: "Trilha Guiada 21D", icon: "🎯", desc: "Seguir no meu ritmo e ativar adaptações no app quando precisar" },
   ],
 
   dailyRoutines: [

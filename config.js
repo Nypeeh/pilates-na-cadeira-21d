@@ -32,9 +32,10 @@ window.PNC_CONFIG = {
     fakeBarAlpha: 2.0,
   },
 
-  // Preços e ancoragem (Front: 1 ano de acesso · Back-Redirect: R$ 19,90)
+  // Preços e ancoragem real (Estúdio R$ 400/mês = R$ 4.800/ano · Front: R$ 37,90 / 1 ano · Back-Redirect: R$ 19,90)
   pricing: {
-    anchorPrice: 297.0,
+    studioMonthlyAnchor: 400.0,
+    studioYearlyAnchor: 4800.0,
     frontPrice: 37.9,
     backPrice: 19.9,
     accessLabel: "1 ano de acesso",

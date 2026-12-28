@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Pilates na Cadeira 21D · Avaliação Gratuita em 1 Minuto</title>
-  <meta name="description" content="Descubra seu Protocolo Fibras Profundas de Pilates na Cadeira em 7 minutos por dia, adaptado à sua idade e ao seu corpo. Responda de memória em menos de 1 minuto." />
+  <title>Pilates na Cadeira 21D · Avaliação Gratuita (2 min)</title>
+  <meta name="description" content="Descubra seu Protocolo Fibras Profundas de Pilates na Cadeira em 7 minutos por dia. Avaliação rápida (2 min), 100% gratuita e privada." />
   <meta name="theme-color" content="#FAF7F4" />
 
   <!-- Preload de fontes críticas locais (zero @import externo) -->
@@ -23,8 +23,9 @@
     (function(){
       try {
         var qs = new URLSearchParams(window.location.search);
-        var stepParam = parseInt(qs.get("step") || "1", 10);
-        if (stepParam > 1) {
+        var stepParam = parseInt(qs.get("step") || "0", 10);
+        var savedStep = parseInt(sessionStorage.getItem("pnc_quiz_step_v3") || "1", 10);
+        if (stepParam > 1 || (!qs.has("step") && savedStep > 1)) {
           document.documentElement.setAttribute("data-skip-t1", "1");
         }
         var forced = qs.get("t1");
@@ -94,7 +95,7 @@
             Pilates na Cadeira para <span class="hl">Destravar a Barriga</span> Depois dos 30
           </h1>
           <p class="pnc-sub">
-            Responda sozinha e de memória em menos de 1 minuto. Escolha sua idade para montar seu plano gratuito:
+            Avaliação rápida (2 min), respondida sozinha e de memória. Escolha sua idade para iniciar sua avaliação gratuita:
           </p>
 
           <div class="t1a-grid">
@@ -137,7 +138,7 @@
           </div>
 
           <div class="pnc-trust-banner">
-            ✨ Sem equipamentos, sem impacto nos joelhos · Diagnóstico completo grátis no final
+            ✨ Sem equipamentos, sem impacto nos joelhos · Avaliação gratuita com resumo imediato no final
           </div>
           <p class="pnc-privacy-note">
             🔒 Suas respostas são 100% privadas · Você pode responder sentada aí mesmo.
@@ -156,7 +157,7 @@
           <div style="text-align:center;">
             <span class="pnc-badge">
               <span class="pnc-dot" aria-hidden="true"></span>
-              ⏱ Teste rápido de memória · toque na sua idade 👇
+              ⏱ Avaliação rápida (2 min) · toque na sua idade 👇
             </span>
           </div>
 
@@ -195,7 +196,7 @@
           </div>
 
           <div class="pnc-trust-banner">
-            Receba um protocolo de 7 min/dia para sua idade e objetivo. No final, seu diagnóstico completo grátis.
+            Avaliação gratuita de 2 min para sua idade e objetivo. No final, o resumo completo do seu perfil.
           </div>
           <p class="pnc-privacy-note">
             🔒 Respostas privadas · Responda sozinha e de memória.
