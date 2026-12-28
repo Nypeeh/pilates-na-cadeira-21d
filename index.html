@@ -6,14 +6,20 @@
   <title>Pilates na Cadeira 21D · Avaliação Gratuita (2 min)</title>
   <meta name="description" content="Descubra seu Protocolo Fibras Profundas de Pilates na Cadeira em 7 minutos por dia. Avaliação rápida (2 min), 100% gratuita e privada." />
   <meta name="theme-color" content="#FAF7F4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/brand/icone-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/brand/icone-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/icone-180.png" />
 
-  <!-- Preload de fontes críticas locais (zero @import externo) -->
+  <!-- Preload de fontes críticas locais e logo oficial (zero @import externo) -->
   <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./assets/fonts/fraunces-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/brand/logo-horizontal.webp" as="image" type="image/webp" />
 
   <!-- CSS crítico inline para First Contentful Paint imediato da Tela 1 (Connect Rate >= 80% em 4G) -->
   <style>
     body{margin:0;background:#FAF7F4;color:#1F2933;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+    .pnc-brand-logo{display:block;height:34px;width:auto;max-width:100%}
+    @media (min-width:768px){.pnc-brand-logo{height:40px}}
     [data-t1-variant]{display:none}
     html[data-t1="a"] [data-t1-variant="a"],html[data-t1="b"] [data-t1-variant="b"]{display:block}
   </style>
@@ -61,11 +67,18 @@
         </button>
 
         <div class="pnc-brand">
-          <span class="pnc-brand-mark" aria-hidden="true">21D</span>
-          <span class="pnc-brand-text">
-            <span class="pnc-brand-name">Pilates na Cadeira</span>
-            <span class="pnc-brand-sub">Protocolo Fibras Profundas</span>
-          </span>
+          <picture class="pnc-brand-picture">
+            <source srcset="./assets/brand/logo-horizontal.webp" type="image/webp" />
+            <img
+              src="./assets/brand/logo-horizontal.png"
+              alt="Pilates na Cadeira 21D"
+              class="pnc-brand-logo"
+              width="1054"
+              height="212"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
       </header>
 

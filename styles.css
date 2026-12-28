@@ -144,11 +144,12 @@ a {
 /* Header + Barra de Progresso */
 .pnc-header {
   width: 100%;
+  min-height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 6px 0 10px;
+  padding: 6px 44px 10px;
 }
 
 .pnc-back-btn {
@@ -181,42 +182,33 @@ a {
 .pnc-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  text-decoration: none;
+  max-width: 100%;
 }
 
-.pnc-brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--sage), #3D7465);
+.pnc-brand-picture {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #FAF7F4;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: -0.02em;
-  box-shadow: 0 4px 12px rgba(47, 93, 80, 0.25);
+  line-height: 0;
 }
 
-.pnc-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
+.pnc-brand-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
-.pnc-brand-name {
-  font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--sage);
-  letter-spacing: -0.01em;
-}
-.pnc-brand-sub {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--coral);
+
+@media (min-width: 768px) {
+  .pnc-header {
+    min-height: 52px;
+  }
+  .pnc-brand-logo {
+    height: 40px;
+  }
 }
 
 .pnc-progress-wrap {

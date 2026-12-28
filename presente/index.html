@@ -6,6 +6,10 @@
   <title>Presente Especial · Pilates na Cadeira 21D</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#FAF7F4" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/icone-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/icone-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/icone-180.png" />
+  <link rel="preload" href="../assets/brand/logo-horizontal.webp" as="image" type="image/webp" />
   <link rel="stylesheet" href="../styles.css" />
   <style>
     /* Ajusta caminhos de fontes locais quando servido sob /presente/ */
@@ -41,11 +45,18 @@
     <div class="pnc-container">
       <header class="pnc-header" style="margin-bottom:8px;">
         <div class="pnc-brand">
-          <span class="pnc-brand-mark" aria-hidden="true">21D</span>
-          <span class="pnc-brand-text">
-            <span class="pnc-brand-name">Pilates na Cadeira</span>
-            <span class="pnc-brand-sub">Protocolo Fibras Profundas</span>
-          </span>
+          <picture class="pnc-brand-picture">
+            <source srcset="../assets/brand/logo-horizontal.webp" type="image/webp" />
+            <img
+              src="../assets/brand/logo-horizontal.png"
+              alt="Pilates na Cadeira 21D"
+              class="pnc-brand-logo"
+              width="1054"
+              height="212"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
       </header>
 
